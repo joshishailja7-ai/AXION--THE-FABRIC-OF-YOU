@@ -1,0 +1,4322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>AXION — The Fabric of You</title>
+
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--ink:#160B0B;
+--ink2:#2A1112;
+--plum:#5B1E24;
+--violet:#C65A32;
+--pink:#C94A5A;
+--peach:#F0C9A0;
+--gold:#E0B45C;
+--red:#D98278;
+--cream:#F5E7D0;
+--muted:#D8B7A8;
+--lime:#D98A3A;
+--line:rgba(224,180,92,.22);
+}
+
+*{
+box-sizing:border-box;
+}
+
+html,body{
+margin:0;
+width:100%;
+min-height:100%;
+}
+
+body{
+background:var(--ink);
+color:var(--cream);
+font-family:"DM Sans",sans-serif;
+overflow-x:hidden;
+}
+
+button,input{
+font:inherit;
+}
+
+button{
+cursor:pointer;
+}
+
+button:focus-visible,
+input:focus-visible{
+outline:3px solid var(--gold);
+outline-offset:3px;
+}
+
+.mono{
+font-family:"Space Mono",monospace;
+}
+
+/* Rajasthan architectural texture: subtle jaali geometry, kept intentionally restrained */
+.shell::after{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:0;
+opacity:.075;
+background-image:
+linear-gradient(45deg,transparent 43%,#E0B45C 44%,#E0B45C 46%,transparent 47%),
+linear-gradient(-45deg,transparent 43%,#E0B45C 44%,#E0B45C 46%,transparent 47%);
+background-size:34px 34px;
+mask-image:linear-gradient(to bottom,black,transparent 82%);
+}
+.shell>*{position:relative;z-index:1;}
+
+.shell{
+width:100%;
+min-height:100vh;
+display:flex;
+
+background:
+radial-gradient(circle at 72% 14%,#7A2A32 0%,transparent 26%),
+radial-gradient(circle at 44% 110%,#C65A32 0%,transparent 30%),
+linear-gradient(135deg,#160B0B,#3B151A 52%,#2A1112);
+}
+
+.sidebar{
+width:250px;
+flex-shrink:0;
+min-height:100vh;
+padding:28px 18px 18px;
+border-right:1px solid var(--line);
+
+background:
+linear-gradient(
+180deg,
+rgba(42,17,18,.98),
+rgba(22,11,11,.96)
+);
+
+position:relative;
+display:flex;
+flex-direction:column;
+overflow:hidden;
+}
+
+.sidebar:before{
+content:"";
+position:absolute;
+inset:0;
+opacity:.26;
+pointer-events:none;
+
+background-image:
+radial-gradient(circle at 12px 12px,#E0B45C 1px,transparent 1.6px),
+linear-gradient(
+135deg,
+transparent 46%,
+rgba(201,74,90,.55) 47%,
+transparent 48%
+);
+
+background-size:32px 32px,58px 58px;
+mask-image:linear-gradient(to bottom,black,transparent 57%);
+}
+
+.brand{
+position:relative;
+letter-spacing:.15em;
+text-shadow:0 0 25px rgba(255,179,138,.48);
+}
+
+.nav-btn{
+width:100%;
+border:0;
+border-left:3px solid transparent;
+color:var(--muted);
+background:transparent;
+padding:13px 12px;
+text-align:left;
+
+font:400 11px "Space Mono",monospace;
+
+letter-spacing:.045em;
+transition:.25s;
+}
+
+.nav-btn:hover{
+color:var(--cream);
+background:rgba(255,255,255,.06);
+}
+
+.nav-btn.active{
+color:#fff0a8;
+border-left-color:var(--gold);
+
+background:
+linear-gradient(
+90deg,
+rgba(241,91,181,.2),
+transparent
+);
+
+box-shadow:
+inset 10px 0 22px rgba(255,179,138,.08);
+}
+
+.main-shell{
+min-width:0;
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+.topbar{
+min-height:58px;
+padding:0 30px;
+border-bottom:1px solid var(--line);
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+color:var(--muted);
+
+font:400 11px "Space Mono",monospace;
+letter-spacing:.06em;
+
+background:rgba(49,18,59,.35);
+}
+
+.dot{
+width:9px;
+height:9px;
+border-radius:50%;
+display:inline-block;
+background:var(--lime);
+box-shadow:0 0 13px var(--lime);
+animation:pulse 2s infinite;
+}
+
+.workspace{
+flex:1;
+padding:clamp(22px,3vw,46px);
+min-width:0;
+}
+
+.view{
+display:none;
+animation:reveal .45s ease both;
+max-width:1440px;
+margin:auto;
+}
+
+.view.active{
+display:block;
+}
+
+.eyebrow{
+color:var(--peach);
+font:400 11px "Space Mono",monospace;
+letter-spacing:.13em;
+}
+
+.page-heading{
+margin:8px 0 7px;
+font-size:clamp(30px,3vw,44px);
+font-weight:700;
+letter-spacing:-.05em;
+color:var(--cream);
+}
+
+.subheading{
+margin:0 0 28px;
+color:var(--muted);
+font:400 12px "Space Mono",monospace;
+letter-spacing:.08em;
+}
+
+.panel{
+background:
+linear-gradient(
+135deg,
+rgba(104,34,100,.68),
+rgba(39,16,53,.9)
+);
+
+border:1px solid var(--line);
+
+box-shadow:
+0 18px 48px rgba(27,5,31,.34);
+
+backdrop-filter:blur(12px);
+}
+
+.holo-field{
+min-height:610px;
+overflow:hidden;
+position:relative;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+isolation:isolate;
+border-radius:26px;
+}
+
+.holo-field:before{
+content:"";
+position:absolute;
+inset:0;
+
+background-image:
+linear-gradient(
+rgba(255,209,102,.1) 1px,
+transparent 1px
+),
+linear-gradient(
+90deg,
+rgba(241,91,181,.1) 1px,
+transparent 1px
+);
+
+background-size:42px 42px;
+
+mask-image:
+radial-gradient(
+circle at center,
+black,
+transparent 70%
+);
+}
+
+.scan{
+position:absolute;
+inset:0;
+
+background:
+linear-gradient(
+transparent 48%,
+rgba(255,179,138,.26) 50%,
+transparent 52%
+);
+
+animation:scan 6s linear infinite;
+opacity:.7;
+}
+
+.orbit{
+position:absolute;
+border:1px solid rgba(255,209,102,.44);
+border-radius:50%;
+animation:spin 22s linear infinite;
+}
+
+.orbit:after{
+content:"";
+position:absolute;
+width:7px;
+height:7px;
+border-radius:50%;
+
+background:var(--pink);
+
+box-shadow:0 0 14px var(--pink);
+
+top:14%;
+left:15%;
+}
+
+.orbit.one{
+width:420px;
+height:420px;
+}
+
+.orbit.two{
+width:580px;
+height:190px;
+transform:rotateX(67deg) rotateZ(-18deg);
+animation-duration:31s;
+border-color:rgba(255,179,138,.52);
+}
+
+.orbit.three{
+width:340px;
+height:560px;
+transform:rotate(42deg);
+animation-duration:26s;
+border-color:rgba(155,93,229,.6);
+}
+
+.core{
+position:relative;
+z-index:2;
+
+width:224px;
+height:224px;
+
+border-radius:50%;
+
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+
+background:
+radial-gradient(
+circle,
+#ffcfb5 0%,
+rgba(241,91,181,.3) 25%,
+rgba(155,93,229,.11) 48%,
+transparent 70%
+);
+
+border:1px solid rgba(255,209,102,.65);
+
+box-shadow:
+0 0 50px rgba(241,91,181,.25),
+inset 0 0 35px rgba(255,209,102,.12);
+}
+
+.core:before,
+.core:after{
+content:"";
+position:absolute;
+border-radius:50%;
+border:1px solid rgba(255,209,102,.57);
+}
+
+.core:before{
+inset:13px;
+border-left-color:transparent;
+animation:spin 10s linear infinite;
+}
+
+.core:after{
+inset:30px;
+border-top-color:var(--pink);
+border-right-color:transparent;
+animation:spin 7s linear infinite reverse;
+}
+
+.core-name{
+font-size:34px;
+font-weight:700;
+letter-spacing:.14em;
+text-shadow:0 0 20px rgba(255,218,113,.78);
+}
+
+.hud{
+position:absolute;
+z-index:3;
+
+color:rgba(255,246,239,.68);
+
+font:400 10px "Space Mono",monospace;
+letter-spacing:.12em;
+}
+
+.hud i{
+color:var(--peach);
+font-style:normal;
+}
+
+.research-copy{
+position:absolute;
+z-index:3;
+left:34px;
+bottom:128px;
+max-width:330px;
+font-size:15px;
+}
+
+.core-stats{
+position:absolute;
+z-index:3;
+bottom:31px;
+width:min(92%,800px);
+
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+}
+
+.stat{
+border-left:2px solid var(--pink);
+padding:8px 11px;
+
+background:rgba(37,12,48,.45);
+
+font:400 10px "Space Mono",monospace;
+color:var(--muted);
+}
+
+.stat b{
+display:block;
+margin-top:5px;
+color:#fff0a8;
+font-size:11px;
+}
+
+.outline-btn,
+.solid-btn{
+min-height:42px;
+padding:0 16px;
+
+border:1px solid rgba(255,179,138,.82);
+
+background:rgba(255,179,138,.08);
+color:var(--peach);
+
+font:400 11px "Space Mono",monospace;
+letter-spacing:.06em;
+
+transition:.2s;
+}
+
+.outline-btn:hover{
+background:rgba(241,91,181,.2);
+box-shadow:0 0 20px rgba(241,91,181,.2);
+}
+
+.solid-btn{
+background:
+linear-gradient(
+105deg,
+#E0B45C,
+#ff9f7f
+);
+
+color:#36102f;
+font-weight:700;
+border-color:#E0B45C;
+}
+
+.solid-btn:hover{
+box-shadow:0 0 26px rgba(255,209,102,.42);
+}
+.auth-primary{
+min-height:52px;
+padding:0 24px;
+font-size:12px;
+letter-spacing:.09em;
+box-shadow:0 8px 26px rgba(255,159,127,.22),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.workflow-card{padding:15px 18px;border:1px solid rgba(255,179,138,.22);background:linear-gradient(135deg,rgba(255,246,239,.06),rgba(241,91,181,.05));}
+.workflow-step{display:flex;align-items:center;gap:9px;font:700 10px "Space Mono",monospace;color:var(--muted);}
+.workflow-step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,179,138,.45);color:var(--peach);}
+
+
+.solid-btn:disabled,
+.outline-btn:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.danger-btn{
+border-color:rgba(255,93,115,.7);
+color:#ff8293;
+}
+
+.profile-grid,
+.security-grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(260px,1fr));
+gap:16px;
+}
+
+.profile-card{
+padding:22px;
+
+border:1px solid rgba(255,179,138,.25);
+
+background:
+linear-gradient(
+145deg,
+rgba(104,32,100,.66),
+rgba(44,15,57,.86)
+);
+
+transition:.25s;
+}
+
+.profile-card:hover,
+.profile-card.selected{
+border-color:#6B8FD6;
+box-shadow:0 0 30px rgba(255,179,138,.17);
+}
+
+.canvas-panel{
+padding:18px;
+position:relative;
+overflow:hidden;
+border-radius:20px;
+}
+
+.canvas-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+margin-bottom:14px;
+
+color:var(--peach);
+
+font:400 11px "Space Mono",monospace;
+letter-spacing:.1em;
+}
+
+.canvas-wrap{
+position:relative;
+height:310px;
+
+border:1px solid rgba(255,179,138,.52);
+
+background:
+radial-gradient(circle at 50% 35%, rgba(255,198,232,.34), transparent 45%),
+linear-gradient(135deg,#fff8f2,#f8ece7 55%,#fffaf6);
+
+overflow:hidden;
+}
+
+.canvas-wrap:before{
+content:"";
+position:absolute;
+inset:0;
+pointer-events:none;
+
+background-image:
+linear-gradient(
+rgba(125,65,112,.11) 1px,
+transparent 1px
+),
+linear-gradient(
+90deg,
+rgba(125,65,112,.09) 1px,
+transparent 1px
+);
+
+background-size:30px 30px;
+}
+
+.signature-canvas{
+width:100%;
+height:100%;
+display:block;
+
+position:relative;
+z-index:1;
+
+touch-action:none;
+cursor:crosshair;
+}
+
+.metric{
+padding:14px;
+
+border:1px solid rgba(255,179,138,.2);
+
+background:rgba(255,246,239,.045);
+}
+
+.metric span{
+display:block;
+
+color:var(--muted);
+
+font:400 10px "Space Mono",monospace;
+letter-spacing:.07em;
+}
+
+.metric strong{
+display:block;
+
+margin-top:6px;
+
+font:600 17px "Space Mono",monospace;
+
+color:var(--cream);
+}
+
+.result{
+display:none;
+margin-top:18px;
+padding:22px;
+border-left:4px solid var(--gold);
+}
+
+.result.visible{
+display:block;
+animation:reveal .35s ease;
+}
+
+.result.verified{
+border-color:#4FA7A0;
+}
+
+.result.rejected{
+border-color:#7B3F67;
+}
+
+.result.uncertain{
+border-color:var(--gold);
+}
+
+.score-bar{
+height:8px;
+background:#291130;
+margin-top:18px;
+overflow:hidden;
+}
+
+.score-fill{
+height:100%;
+width:0;
+
+transition:
+width 1.1s cubic-bezier(.2,.8,.2,1);
+
+background:var(--gold);
+}
+
+.verified .score-fill{
+background:#4FA7A0;
+}
+
+.rejected .score-fill{
+background:#7B3F67;
+}
+
+.uncertain .score-fill{
+background:#6B8FD6;
+}
+
+.table-wrap{
+overflow:auto;
+border-radius:20px;
+}
+
+.audit{
+width:100%;
+border-collapse:collapse;
+min-width:740px;
+}
+
+.audit th{
+padding:13px 15px;
+text-align:left;
+
+color:var(--muted);
+
+border-bottom:1px solid var(--line);
+
+font:400 10px "Space Mono",monospace;
+letter-spacing:.08em;
+}
+
+.audit td{
+padding:16px 15px;
+
+border-bottom:1px solid rgba(255,202,229,.12);
+
+font:400 12px "Space Mono",monospace;
+
+color:#ffe9f5;
+}
+
+.badge{
+font-size:10px;
+padding:5px 8px;
+border:1px solid currentColor;
+}
+
+.verified-text{
+color:#4FA7A0;
+}
+
+.uncertain-text{
+color:#6B8FD6;
+}
+
+.rejected-text{
+color:#7B3F67;
+}
+
+.security-card{
+min-height:190px;
+padding:22px;
+position:relative;
+overflow:hidden;
+border-radius:18px;
+}
+
+.security-card:after{
+content:"";
+position:absolute;
+
+width:110px;
+height:110px;
+
+right:-32px;
+bottom:-42px;
+
+border:1px solid rgba(255,209,102,.25);
+border-radius:50%;
+}
+
+.security-num{
+color:var(--peach);
+font:400 12px "Space Mono",monospace;
+}
+
+.notice{
+display:none;
+margin-top:14px;
+padding:11px 13px;
+
+border-left:3px solid var(--peach);
+
+font:400 11px "Space Mono",monospace;
+color:var(--muted);
+}
+
+.notice.show{
+display:block;
+}
+
+.stroke-info{
+margin-top:10px;
+font:400 10px "Space Mono",monospace;
+color:var(--muted);
+}
+
+@keyframes spin{
+to{
+transform:rotate(360deg);
+}
+}
+
+@keyframes scan{
+from{
+transform:translateY(-100%);
+}
+to{
+transform:translateY(100%);
+}
+}
+
+@keyframes pulse{
+50%{
+opacity:.35;
+box-shadow:0 0 3px var(--lime);
+}
+}
+
+@keyframes reveal{
+from{
+opacity:0;
+transform:translateY(8px);
+}
+to{
+opacity:1;
+transform:none;
+}
+}
+
+
+.language-zone{margin-bottom:18px;position:relative}.language-label{display:block;margin-bottom:8px;color:var(--muted);font:400 10px "Space Mono",monospace;letter-spacing:.08em}.language-select{width:100%;min-height:42px;padding:0 12px;border:1px solid rgba(255,179,138,.65);background:rgba(255,179,138,.08);color:var(--peach);font:400 11px "Space Mono",monospace;letter-spacing:.04em;outline:none;cursor:pointer}.language-select:hover,.language-select:focus{background:rgba(241,91,181,.18);border-color:var(--gold);box-shadow:0 0 20px rgba(241,91,181,.15)}.language-select option{background:#291130;color:#F5E7D0}
+@media(max-width:800px){
+
+.sidebar{
+width:210px;
+padding:20px 12px;
+}
+
+.topbar{
+padding:0 16px;
+}
+
+.workspace{
+padding:20px;
+}
+
+.holo-field{
+min-height:570px;
+}
+
+.research-copy{
+display:none;
+}
+
+.core-stats{
+grid-template-columns:repeat(2,1fr);
+}
+
+.hud{
+display:none;
+}
+
+}
+
+@media(max-width:600px){
+
+.shell{
+display:block;
+}
+
+.sidebar{
+width:100%;
+min-height:auto;
+height:auto;
+}
+
+.sidebar nav{
+display:flex;
+overflow:auto;
+margin:14px -12px;
+}
+
+.nav-btn{
+white-space:nowrap;
+width:auto;
+}
+
+.sidebar .bottom-zone{
+display:none;
+}
+
+.topbar{
+font-size:9px;
+}
+
+.canvas-wrap{
+height:280px;
+}
+
+.holo-field{
+min-height:520px;
+}
+
+}
+
+
+/* AXION status colours */
+.status-verified{color:#4FA7A0 !important;}
+.status-uncertain{color:#6B8FD6 !important;}
+.status-rejected{color:#7B3F67 !important;}
+
+</style>
+</head>
+
+<body>
+
+<div class="shell">
+
+<aside class="sidebar">
+
+<header class="relative z-10">
+
+<h1 class="brand text-3xl font-bold">
+AXION
+</h1>
+
+<p class="mono mt-2 text-[11px] tracking-[.16em]">
+THE FABRIC OF YOU
+</p>
+
+<p class="mono mt-4 text-[10px]">
+HYBRID CLASSICAL–QUANTUM BEHAVIOURAL IDENTITY
+</p>
+
+</header>
+
+<nav class="relative z-10 mt-10 space-y-1">
+
+<button type="button" class="nav-btn active" data-view="core">
+◈ HOLOGRAPHIC CORE
+</button>
+
+<button type="button" class="nav-btn" data-view="profiles">
+◎ PROFILES
+</button>
+
+<button type="button" class="nav-btn" data-view="register">
+✦ REGISTER IDENTITY
+</button>
+
+<button type="button" class="nav-btn" data-view="authenticate">
+⌁ AUTHENTICATE
+</button>
+
+<button type="button" class="nav-btn" data-view="history">
+▣ HISTORY
+</button>
+
+<button type="button" class="nav-btn" data-view="security">
+⬡ SECURITY
+</button>
+
+</nav>
+
+<div class="language-zone relative z-10">
+<label class="language-label" for="language-select">LANGUAGE</label>
+<select id="language-select" class="language-select" aria-label="Choose interface language">
+<option value="en">English</option>
+<option value="hi">हिन्दी</option>
+<option value="es">Español</option>
+<option value="fr">Français</option>
+<option value="de">Deutsch</option>
+<option value="ru">Русский</option>
+<option value="zh">中文</option>
+<option value="ja">日本語</option>
+<option value="ko">한국어</option>
+<option value="ar">العربية</option>
+<option value="bn">বাংলা</option>
+<option value="pt">Português</option>
+<option value="it">Italiano</option>
+<option value="tr">Türkçe</option>
+<option value="id">Bahasa Indonesia</option>
+<option value="mr">मराठी</option>
+<option value="ta">தமிழ்</option>
+<option value="te">తెలుగు</option>
+<option value="gu">ગુજરાતી</option>
+<option value="pa">ਪੰਜਾਬੀ</option>
+<option value="ur">اردو</option>
+</select>
+</div>
+
+<div class="bottom-zone relative z-10 mt-auto">
+
+<button
+id="new-profile-button"
+type="button"
+class="outline-btn w-full">
+
++ CREATE NEW PROFILE
+
+</button>
+
+<form
+id="profile-form"
+class="hidden mt-3">
+
+<label
+class="mono block mb-2 text-[10px]"
+for="profile-name">
+
+PROFILE NAME
+
+</label>
+
+<input
+id="profile-name"
+class="w-full border border-pink-200/30 bg-[#28102f] px-3 py-3 text-base text-[#F5E7D0]"
+maxlength="36"
+placeholder="Enter identity name"
+autocomplete="off"
+>
+
+<button
+type="submit"
+class="solid-btn mt-2 w-full">
+
+CREATE PROFILE
+
+</button>
+
+</form>
+
+<p class="mono mt-6 text-[10px]">
+ACTIVE PROFILE
+</p>
+
+<p
+id="active-profile-name"
+class="mono mt-1 text-sm text-[#ffdc9d]">
+
+NO PROFILE SELECTED
+
+</p>
+
+<p class="mono mt-8 text-[10px]">
+AXION SYSTEM • 2026
+</p>
+
+</div>
+
+</aside>
+
+<div class="main-shell">
+
+<header class="topbar">
+
+<span>
+AXION // HYBRID BEHAVIOURAL AUTHENTICATION ENGINE
+</span>
+
+<span class="flex items-center gap-2">
+<i class="dot"></i>
+SYSTEM ONLINE
+</span>
+
+</header>
+
+<main class="workspace">
+
+<!-- CORE -->
+
+<section id="core-view" class="view active">
+
+<div class="holo-field panel">
+
+<div class="scan"></div>
+
+<div class="orbit one"></div>
+<div class="orbit two"></div>
+<div class="orbit three"></div>
+
+<span class="hud top-[18%] left-[13%]">
+<i>+</i> MOTION VECTOR
+</span>
+
+<span class="hud top-[28%] right-[11%]">
+<i>+</i> VELOCITY FIELD
+</span>
+
+<span class="hud bottom-[23%] right-[14%]">
+<i>+</i> BEHAVIOURAL MATRIX
+</span>
+
+<div class="core">
+
+<h2 class="core-name">
+AXION
+</h2>
+
+<p class="mono mt-2 text-[9px] tracking-[.16em]">
+THE FABRIC OF YOU
+</p>
+
+</div>
+
+<div class="research-copy">
+
+<p class="mono text-[10px] text-[#F0C9A0]">
+HYBRID CLASSICAL–QUANTUM ARCHITECTURE
+</p>
+
+<p class="mt-3 text-sm leading-6">
+
+AXION transforms the dynamic behaviour of a handwritten
+signature into a behavioural identity using trajectory,
+velocity, duration, efficiency and stroke behaviour. A
+hybrid classical–quantum layer then encodes selected
+features into a four-qubit circuit and compares the
+resulting quantum states using fidelity. The prototype
+also explores post-quantum security concepts for
+protection against future quantum threats.
+
+</p>
+
+</div>
+
+<div class="core-stats">
+
+<div class="stat">
+<span>COMPUTATION</span>
+<b>HYBRID QUANTUM</b>
+</div>
+
+<div class="stat">
+<span>IDENTITY MODEL</span>
+<b>DYNAMIC KINEMATIC</b>
+</div>
+
+<div class="stat">
+<span>BASELINE</span>
+<b>5 SAMPLES</b>
+</div>
+
+<div class="stat">
+<span>VERIFY THRESHOLD</span>
+<b>85%</b>
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+<!-- PROFILES -->
+
+<section id="profiles-view" class="view">
+
+<p class="eyebrow">
+IDENTITY MANAGEMENT
+</p>
+
+<h2 class="page-heading">
+BEHAVIOURAL PROFILES
+</h2>
+
+<p class="subheading">
+CREATE, SELECT AND MANAGE BEHAVIOURAL IDENTITIES
+</p>
+
+<div id="profile-list" class="profile-grid">
+</div>
+
+<p
+id="profiles-empty"
+class="panel mt-4 p-7 text-center text-base">
+
+NO PROFILES FOUND.<br>
+CREATE A PROFILE TO BEGIN BUILDING A BEHAVIOURAL BASELINE.
+
+</p>
+
+</section>
+
+<!-- REGISTER -->
+
+<section id="register-view" class="view">
+
+<p class="eyebrow">
+IDENTITY ENROLLMENT
+</p>
+
+<h2 class="page-heading">
+REGISTER IDENTITY
+</h2>
+
+<p class="subheading">
+CAPTURE FIVE NATURAL SAMPLES TO MODEL INTRA-USER BEHAVIOURAL VARIATION
+</p>
+
+<div class="canvas-panel panel">
+
+<div class="canvas-title">
+
+<span>
+BEHAVIOURAL SIGNATURE CAPTURE
+</span>
+
+<span class="text-[#D98A3A]">
+● LIVE
+</span>
+
+</div>
+
+<div class="canvas-wrap">
+
+<canvas
+id="register-canvas"
+class="signature-canvas">
+</canvas>
+
+</div>
+
+<p id="register-stroke-info" class="stroke-info">
+STROKES: 0 • PEN READY
+</p>
+
+<div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+
+<p
+id="baseline-count"
+class="mono text-[11px] text-[#D8B7A8]">
+
+BEHAVIOURAL BASELINE 0 / 5
+
+</p>
+
+<div class="flex gap-2">
+
+<button
+id="register-clear"
+type="button"
+class="outline-btn">
+
+CLEAR
+
+</button>
+
+<button
+id="save-sample"
+type="button"
+class="solid-btn">
+
+SAVE SAMPLE
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="register-notice" class="notice">
+</div>
+
+</section>
+
+<!-- AUTHENTICATE -->
+
+<section id="authenticate-view" class="view">
+
+<p class="eyebrow">
+LIVE IDENTITY VERIFICATION
+</p>
+
+<h2 class="page-heading">
+AUTHENTICATE
+</h2>
+
+<p class="subheading">
+COMPARE LIVE SIGNATURE KINEMATICS AND QUANTUM STATE AGAINST THE REGISTERED BASELINE
+</p>
+
+<p
+id="testing-label"
+class="mono mb-4 text-[11px]">
+
+TESTING AGAINST • NO PROFILE SELECTED
+
+</p>
+
+<div class="workflow-card panel mb-5">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="workflow-step"><b>01</b> CAPTURE LIVE SIGNATURE</div>
+<div class="workflow-step"><b>02</b> ENCODE QUANTUM STATE</div>
+<div class="workflow-step"><b>03</b> SWAP-TEST COMPARISON</div>
+<div class="workflow-step"><b>04</b> AUTHENTICATION DECISION</div>
+</div>
+</div>
+
+<div class="grid gap-5 lg:grid-cols-[1.5fr_.75fr]">
+
+<div class="canvas-panel panel">
+
+<div class="canvas-title">
+
+<span>
+LIVE AUTHENTICATION SCANNER
+</span>
+
+<span class="text-[#C94A5A]">
+◌ ANALYSIS READY
+</span>
+
+</div>
+
+<div class="canvas-wrap">
+
+<canvas
+id="auth-canvas"
+class="signature-canvas">
+</canvas>
+
+</div>
+
+<p id="auth-stroke-info" class="stroke-info">
+STROKES: 0 • PEN READY
+</p>
+
+<div class="mt-4 flex justify-end gap-2">
+
+<button
+id="auth-clear"
+type="button"
+class="outline-btn">
+
+CLEAR
+
+</button>
+
+<button
+id="authenticate-button"
+type="button"
+class="solid-btn auth-primary">
+
+AUTHENTICATE SIGNATURE
+
+</button>
+
+</div>
+
+</div>
+
+<aside class="panel p-5">
+
+<p class="mono text-[11px]">
+KINEMATIC ANALYSIS
+</p>
+
+<div class="mt-4 grid grid-cols-2 gap-2">
+
+<div class="metric">
+<span>PATH DISTANCE</span>
+<strong id="metric-distance">—</strong>
+</div>
+
+<div class="metric">
+<span>AVG VELOCITY</span>
+<strong id="metric-velocity">—</strong>
+</div>
+
+<div class="metric">
+<span>PATH EFFICIENCY</span>
+<strong id="metric-efficiency">—</strong>
+</div>
+
+<div class="metric">
+<span>DURATION</span>
+<strong id="metric-duration">—</strong>
+</div>
+
+<div class="metric" style="grid-column:1 / -1">
+<span>QUANTUM SWAP FIDELITY</span>
+<strong id="metric-quantum">—</strong>
+</div>
+
+</div>
+
+<p class="mono mt-7 text-[11px]">
+HOW IT WORKS
+</p>
+
+<p class="mt-2 text-sm leading-6">
+
+AXION does not treat a signature as only an image. It
+extracts trajectory, speed, duration, path efficiency,
+stroke structure and geometric behaviour. Five baseline
+samples capture natural variation within the user.
+
+The security layer applies a small lattice-inspired integer
+transformation followed by controlled Gaussian perturbation.
+The resulting representation is encoded into four qubits with
+rotation gates, entangled through CNOT operations, and compared
+using a 9-qubit SWAP-test state-vector simulation. The browser
+engine is a classical simulation of a quantum circuit; physical
+IBM hardware validation is recorded separately in the Security view.
+
+</p>
+
+</aside>
+
+</div>
+
+<div
+id="auth-result"
+class="result panel">
+
+<p id="result-title" class="mono text-lg">
+</p>
+
+<p id="result-copy" class="mt-2 text-sm text-[#D8B7A8]">
+</p>
+
+<div class="score-bar">
+
+<div
+id="score-fill"
+class="score-fill">
+</div>
+
+</div>
+
+<div
+id="score-breakdown"
+class="mono mt-4 grid grid-cols-4 gap-3 text-[11px] text-[#D8B7A8]">
+</div>
+
+</div>
+
+<div id="auth-notice" class="notice">
+</div>
+
+</section>
+
+<!-- HISTORY -->
+
+<section id="history-view" class="view">
+
+<p class="eyebrow">
+AUDIT TRAIL
+</p>
+
+<h2 class="page-heading">
+AUTHENTICATION HISTORY
+</h2>
+
+<p class="subheading">
+RECORDED VERIFICATION EVENTS WITH QUANTUM COMPARISON
+</p>
+
+<div class="panel table-wrap">
+
+<table class="audit">
+
+<thead>
+
+<tr>
+<th>TIME</th>
+<th>PROFILE</th>
+<th>SCORE</th>
+<th>SHAPE</th>
+<th>BEHAVIOUR</th>
+<th>QUANTUM</th>
+<th>RESULT</th>
+</tr>
+
+</thead>
+
+<tbody id="history-body">
+</tbody>
+
+</table>
+
+</div>
+
+<p
+id="history-empty"
+class="mt-4 text-center text-base">
+
+NO AUTHENTICATION EVENTS RECORDED.
+
+</p>
+
+</section>
+
+<!-- SECURITY -->
+
+<section id="security-view" class="view">
+
+<p class="eyebrow">
+SECURITY ARCHITECTURE
+</p>
+
+<h2 class="page-heading">
+SECURITY
+</h2>
+
+<p class="subheading">
+HYBRID CLASSICAL–QUANTUM BEHAVIOURAL IDENTITY PROTECTION
+</p>
+
+<div class="security-grid">
+
+<article class="security-card panel">
+
+<span class="security-num">01</span>
+
+<h3 class="mt-5 font-semibold text-lg">
+BEHAVIOURAL BIOMETRICS
+</h3>
+
+<p class="mt-3 text-sm leading-6">
+AXION analyses dynamic handwriting behaviour rather than
+relying only on the final visual appearance. Trajectory,
+timing, velocity and stroke structure form the identity model.
+</p>
+
+</article>
+
+<article class="security-card panel">
+
+<span class="security-num">02</span>
+
+<h3 class="mt-5 font-semibold text-lg">
+KINEMATIC ANALYSIS
+</h3>
+
+<p class="mt-3 text-sm leading-6">
+Velocity, duration, path distance, efficiency and stroke
+structure contribute to the behavioural identity model.
+</p>
+
+</article>
+
+<article class="security-card panel">
+
+<span class="security-num">03</span>
+
+<h3 class="mt-5 font-semibold text-lg">
+MULTI-STROKE CAPTURE
+</h3>
+
+<p class="mt-3 text-sm leading-6">
+Pen lifts are treated as separate strokes while remaining
+part of the same behavioural signature.
+</p>
+
+</article>
+
+<article class="security-card panel">
+
+<span class="security-num">04</span>
+
+<h3 class="mt-5 font-semibold text-lg">
+MULTI-SAMPLE BASELINE
+</h3>
+
+<p class="mt-3 text-sm leading-6">
+Five independent samples model natural intra-user
+variation and establish the behavioural baseline.
+</p>
+
+</article>
+
+<article class="security-card panel">
+
+<span class="security-num">05</span>
+
+<h3 class="mt-5 font-semibold text-lg">
+POST-QUANTUM SECURITY
+</h3>
+
+<p class="mt-3 text-sm leading-6">
+AXION applies a small integer-basis transformation to the
+behavioural representation, inspired by lattice-based
+post-quantum mathematics. It is deliberately limited in scope
+and does not claim to implement ML-KEM, ML-DSA, or another
+standardized PQC primitive.
+</p>
+
+</article>
+
+<article class="security-card panel">
+
+<span class="security-num">06</span>
+
+<h3 class="mt-5 font-semibold text-lg">CONTROLLED GAUSSIAN PERTURBATION</h3>
+
+<p class="mt-3 text-sm leading-6">
+A bounded Gaussian perturbation ε ~ N(0, σ²) is applied after
+the lattice-inspired transformation. AXION uses σ = 1.25 in its
+integer-space prototype representation to introduce controlled
+uncertainty before quantum encoding.
+</p>
+
+</article>
+
+<article class="security-card panel">
+
+<span class="security-num">07</span>
+
+<h3 class="mt-5 font-semibold text-lg">
+HYBRID QUANTUM COMPUTATION
+</h3>
+
+<p class="mt-3 text-sm leading-6">
+AXION encodes the protected behavioural representation into
+four qubits, applies Ry rotations, CNOT entanglement and phase
+rotations, then performs a nine-qubit SWAP-test simulation to
+estimate state fidelity. The circuit is executed locally by a
+classical state-vector engine, with physical IBM QPU validation
+performed separately through IBM Quantum Composer.
+</p>
+
+</article>
+
+<article class="security-card panel">
+
+<span class="security-num">07</span>
+
+<h3 class="mt-5 font-semibold text-lg">
+CRYPTOGRAPHIC AUDIT LAYER
+</h3>
+
+<p class="mt-3 text-sm leading-6">
+SHA-256 can provide a compact cryptographic representation
+of authenticated records for integrity and audit purposes.
+</p>
+
+</article>
+
+<article class="security-card panel">
+
+<span class="security-num">08</span>
+
+<h3 class="mt-5 font-semibold text-lg">
+VERIFICATION THRESHOLD
+</h3>
+
+<p class="mt-3 text-sm leading-6">
+A score of 85% or above produces VERIFIED. Intermediate
+scores are marked UNCERTAIN, while lower scores are REJECTED.
+</p>
+
+</article>
+
+<article class="security-card panel">
+
+<span class="security-num">10</span>
+
+<h3 class="mt-5 font-semibold text-lg">PHYSICAL QPU VALIDATION</h3>
+
+<p class="mt-3 text-sm leading-6">
+A representative AXION SWAP-test circuit was executed through
+IBM Quantum Composer on the physical <span class="mono">ibm_kingston</span> processor
+using 1024 shots. The observed counts were 813 for ancilla 0
+and 211 for ancilla 1, giving P(0) = 79.39% and an experimental
+SWAP-test fidelity estimate of 58.79%. This validates the quantum
+circuit on physical hardware, not the full live signature pipeline.
+</p>
+
+</article>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+</div>
+
+<script>
+
+
+/* ============================================================
+   AXION MULTILINGUAL INTERFACE
+   Runtime translation for the complete visible interface.
+
+   IMPORTANT: this module only changes UI text. It never touches
+   signature data, authentication calculations, canvases or storage.
+   ============================================================ */
+(function(){
+  const LANGUAGES={
+    en:{name:"English"},hi:{name:"हिन्दी"},es:{name:"Español"},fr:{name:"Français"},
+    de:{name:"Deutsch"},ru:{name:"Русский"},zh:{name:"中文"},ja:{name:"日本語"},
+    ko:{name:"한국어"},ar:{name:"العربية"},bn:{name:"বাংলা"},pt:{name:"Português"},
+    it:{name:"Italiano"},tr:{name:"Türkçe"},id:{name:"Bahasa Indonesia"},mr:{name:"मराठी"},
+    ta:{name:"தமிழ்"},te:{name:"తెలుగు"},gu:{name:"ગુજરાતી"},pa:{name:"ਪੰਜਾਬੀ"},ur:{name:"اردو"}
+  };
+
+  const originals=new WeakMap();
+  const attributeOriginals=new WeakMap();
+  const cache=new Map();
+  let current="en";
+  let translating=false;
+  let scheduled=null;
+  let generation=0;
+  let observer=null;
+
+  function normalize(value){
+    return String(value??"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
+  }
+
+  function preserveWhitespace(original,translated){
+    const raw=String(original??"");
+    const lead=(raw.match(/^\s*/)||[""])[0];
+    const trail=(raw.match(/\s*$/)||[""])[0];
+    return lead+String(translated??"").trim()+trail;
+  }
+
+  function skipElement(el){
+    if(!el||!el.tagName) return true;
+    return ["SCRIPT","STYLE","NOSCRIPT","SVG","OPTION"].includes(el.tagName)
+      || !!el.closest("#language-select")
+      || !!el.closest("[data-no-translate]");
+  }
+
+  function rememberNode(node){
+    if(!originals.has(node)) originals.set(node,node.nodeValue);
+    return originals.get(node);
+  }
+
+  function rememberAttribute(el,attr){
+    if(!attributeOriginals.has(el)) attributeOriginals.set(el,{});
+    const store=attributeOriginals.get(el);
+    if(!(attr in store)) store[attr]=el.getAttribute(attr);
+    return store[attr];
+  }
+
+  async function translateOne(text,lang){
+    const value=normalize(text);
+    if(!value||lang==="en") return value;
+    const key=lang+"|"+value;
+    if(cache.has(key)) return cache.get(key);
+
+    /*
+       AXION is designed to run as a standalone file:// application.
+       Browser-to-translation-service requests are not reliable from a
+       local HTML file because of CORS/origin restrictions. Therefore the
+       important interface vocabulary is translated locally first. Remote
+       translation remains only as an optional enhancement for longer text.
+    */
+    const common={
+      "◈ HOLOGRAPHIC CORE":"CORE",
+      "◎ PROFILES":"PROFILES",
+      "✦ REGISTER IDENTITY":"REGISTER IDENTITY",
+      "⌁ AUTHENTICATE":"AUTHENTICATE",
+      "▣ HISTORY":"HISTORY",
+      "⬡ SECURITY":"SECURITY",
+      "LANGUAGE":"LANGUAGE",
+      "+ CREATE NEW PROFILE":"+ CREATE NEW PROFILE",
+      "PROFILE NAME":"PROFILE NAME",
+      "CREATE PROFILE":"CREATE PROFILE",
+      "ACTIVE PROFILE":"ACTIVE PROFILE",
+      "NO PROFILE SELECTED":"NO PROFILE SELECTED",
+      "REGISTER":"REGISTER",
+      "IDENTITY ENROLLMENT":"IDENTITY ENROLLMENT",
+      "BEHAVIOURAL SIGNATURE CAPTURE":"BEHAVIOURAL SIGNATURE CAPTURE",
+      "● LIVE":"● LIVE",
+      "CLEAR":"CLEAR",
+      "SAVE SAMPLE":"SAVE SAMPLE",
+      "LIVE IDENTITY VERIFICATION":"LIVE IDENTITY VERIFICATION",
+      "AUTHENTICATE SIGNATURE":"AUTHENTICATE SIGNATURE",
+      "KINEMATIC ANALYSIS":"KINEMATIC ANALYSIS",
+      "PATH DISTANCE":"PATH DISTANCE",
+      "AVG VELOCITY":"AVG VELOCITY",
+      "PATH EFFICIENCY":"PATH EFFICIENCY",
+      "DURATION":"DURATION",
+      "QUANTUM SWAP FIDELITY":"QUANTUM SWAP FIDELITY",
+      "HOW IT WORKS":"HOW IT WORKS",
+      "HISTORY":"HISTORY",
+      "AUDIT TRAIL":"AUDIT TRAIL",
+      "AUTHENTICATION HISTORY":"AUTHENTICATION HISTORY",
+      "TIME":"TIME",
+      "PROFILE":"PROFILE",
+      "SCORE":"SCORE",
+      "SHAPE":"SHAPE",
+      "BEHAVIOUR":"BEHAVIOUR",
+      "QUANTUM":"QUANTUM",
+      "RESULT":"RESULT",
+      "SECURITY":"SECURITY",
+      "SECURITY ARCHITECTURE":"SECURITY ARCHITECTURE",
+      "BEHAVIOURAL BIOMETRICS":"BEHAVIOURAL BIOMETRICS",
+      "MULTI-STROKE CAPTURE":"MULTI-STROKE CAPTURE",
+      "MULTI-SAMPLE BASELINE":"MULTI-SAMPLE BASELINE",
+      "POST-QUANTUM SECURITY":"POST-QUANTUM SECURITY",
+      "CONTROLLED GAUSSIAN PERTURBATION":"CONTROLLED GAUSSIAN PERTURBATION",
+      "HYBRID QUANTUM COMPUTATION":"HYBRID QUANTUM COMPUTATION",
+      "CRYPTOGRAPHIC AUDIT LAYER":"CRYPTOGRAPHIC AUDIT LAYER",
+      "VERIFICATION THRESHOLD":"VERIFICATION THRESHOLD",
+      "PHYSICAL QPU VALIDATION":"PHYSICAL QPU VALIDATION"
+    };
+
+    const packs={
+      hi:{
+        "◈ HOLOGRAPHIC CORE":"◈ होलोग्राफिक कोर","◎ PROFILES":"◎ प्रोफाइल","✦ REGISTER IDENTITY":"✦ पहचान पंजीकृत करें","⌁ AUTHENTICATE":"⌁ प्रमाणित करें","▣ HISTORY":"▣ इतिहास","⬡ SECURITY":"⬡ सुरक्षा","LANGUAGE":"भाषा","+ CREATE NEW PROFILE":"+ नई प्रोफाइल बनाएं","PROFILE NAME":"प्रोफाइल नाम","CREATE PROFILE":"प्रोफाइल बनाएं","ACTIVE PROFILE":"सक्रिय प्रोफाइल","NO PROFILE SELECTED":"कोई प्रोफाइल चयनित नहीं","REGISTER":"पंजीकरण","IDENTITY ENROLLMENT":"पहचान नामांकन","BEHAVIOURAL SIGNATURE CAPTURE":"व्यवहारिक हस्ताक्षर कैप्चर","● LIVE":"● लाइव","CLEAR":"साफ करें","SAVE SAMPLE":"सैंपल सहेजें","LIVE IDENTITY VERIFICATION":"लाइव पहचान सत्यापन","AUTHENTICATE SIGNATURE":"हस्ताक्षर प्रमाणित करें","KINEMATIC ANALYSIS":"गतिज विश्लेषण","PATH DISTANCE":"पथ दूरी","AVG VELOCITY":"औसत वेग","PATH EFFICIENCY":"पथ दक्षता","DURATION":"अवधि","QUANTUM SWAP FIDELITY":"क्वांटम SWAP फिडेलिटी","HOW IT WORKS":"यह कैसे काम करता है","HISTORY":"इतिहास","AUDIT TRAIL":"ऑडिट ट्रेल","AUTHENTICATION HISTORY":"प्रमाणीकरण इतिहास","TIME":"समय","PROFILE":"प्रोफाइल","SCORE":"स्कोर","SHAPE":"आकार","BEHAVIOUR":"व्यवहार","QUANTUM":"क्वांटम","RESULT":"परिणाम","SECURITY":"सुरक्षा","SECURITY ARCHITECTURE":"सुरक्षा आर्किटेक्चर","BEHAVIOURAL BIOMETRICS":"व्यवहारिक बायोमेट्रिक्स","MULTI-STROKE CAPTURE":"मल्टी-स्ट्रोक कैप्चर","MULTI-SAMPLE BASELINE":"मल्टी-सैंपल बेसलाइन","POST-QUANTUM SECURITY":"पोस्ट-क्वांटम सुरक्षा","CONTROLLED GAUSSIAN PERTURBATION":"नियंत्रित गॉसियन पर्टर्बेशन","HYBRID QUANTUM COMPUTATION":"हाइब्रिड क्वांटम कम्प्यूटेशन","CRYPTOGRAPHIC AUDIT LAYER":"क्रिप्टोग्राफिक ऑडिट लेयर","VERIFICATION THRESHOLD":"सत्यापन सीमा","PHYSICAL QPU VALIDATION":"भौतिक QPU सत्यापन"},
+      fr:{"◈ HOLOGRAPHIC CORE":"◈ CŒUR HOLOGRAPHIQUE","◎ PROFILES":"◎ PROFILS","✦ REGISTER IDENTITY":"✦ ENREGISTRER L’IDENTITÉ","⌁ AUTHENTICATE":"⌁ AUTHENTIFIER","▣ HISTORY":"▣ HISTORIQUE","⬡ SECURITY":"⬡ SÉCURITÉ","LANGUAGE":"LANGUE","+ CREATE NEW PROFILE":"+ CRÉER UN NOUVEAU PROFIL","PROFILE NAME":"NOM DU PROFIL","CREATE PROFILE":"CRÉER LE PROFIL","ACTIVE PROFILE":"PROFIL ACTIF","NO PROFILE SELECTED":"AUCUN PROFIL SÉLECTIONNÉ","REGISTER":"ENREGISTRER","IDENTITY ENROLLMENT":"ENREGISTREMENT DE L’IDENTITÉ","BEHAVIOURAL SIGNATURE CAPTURE":"CAPTURE DE SIGNATURE COMPORTEMENTALE","● LIVE":"● EN DIRECT","CLEAR":"EFFACER","SAVE SAMPLE":"ENREGISTRER L’ÉCHANTILLON","LIVE IDENTITY VERIFICATION":"VÉRIFICATION D’IDENTITÉ EN DIRECT","AUTHENTICATE SIGNATURE":"AUTHENTIFIER LA SIGNATURE","KINEMATIC ANALYSIS":"ANALYSE CINÉMATIQUE","PATH DISTANCE":"DISTANCE DU TRAJET","AVG VELOCITY":"VITESSE MOYENNE","PATH EFFICIENCY":"EFFICACITÉ DU TRAJET","DURATION":"DURÉE","QUANTUM SWAP FIDELITY":"FIDÉLITÉ SWAP QUANTIQUE","HOW IT WORKS":"COMMENT ÇA MARCHE","HISTORY":"HISTORIQUE","AUDIT TRAIL":"PISTE D’AUDIT","AUTHENTICATION HISTORY":"HISTORIQUE D’AUTHENTIFICATION","TIME":"HEURE","PROFILE":"PROFIL","SCORE":"SCORE","SHAPE":"FORME","BEHAVIOUR":"COMPORTEMENT","QUANTUM":"QUANTIQUE","RESULT":"RÉSULTAT","SECURITY":"SÉCURITÉ","SECURITY ARCHITECTURE":"ARCHITECTURE DE SÉCURITÉ","BEHAVIOURAL BIOMETRICS":"BIOMÉTRIE COMPORTEMENTALE","MULTI-STROKE CAPTURE":"CAPTURE MULTI-TRAITS","MULTI-SAMPLE BASELINE":"BASELINE MULTI-ÉCHANTILLONS","POST-QUANTUM SECURITY":"SÉCURITÉ POST-QUANTIQUE","CONTROLLED GAUSSIAN PERTURBATION":"PERTURBATION GAUSSIENNE CONTRÔLÉE","HYBRID QUANTUM COMPUTATION":"CALCUL QUANTIQUE HYBRIDE","CRYPTOGRAPHIC AUDIT LAYER":"COUCHE D’AUDIT CRYPTOGRAPHIQUE","VERIFICATION THRESHOLD":"SEUIL DE VÉRIFICATION","PHYSICAL QPU VALIDATION":"VALIDATION SUR QPU PHYSIQUE"},
+      es:{"◈ HOLOGRAPHIC CORE":"◈ NÚCLEO HOLOGRÁFICO","◎ PROFILES":"◎ PERFILES","✦ REGISTER IDENTITY":"✦ REGISTRAR IDENTIDAD","⌁ AUTHENTICATE":"⌁ AUTENTICAR","▣ HISTORY":"▣ HISTORIAL","⬡ SECURITY":"⬡ SEGURIDAD","LANGUAGE":"IDIOMA","+ CREATE NEW PROFILE":"+ CREAR NUEVO PERFIL","PROFILE NAME":"NOMBRE DEL PERFIL","CREATE PROFILE":"CREAR PERFIL","ACTIVE PROFILE":"PERFIL ACTIVO","NO PROFILE SELECTED":"NINGÚN PERFIL SELECCIONADO","REGISTER":"REGISTRAR","IDENTITY ENROLLMENT":"REGISTRO DE IDENTIDAD","BEHAVIOURAL SIGNATURE CAPTURE":"CAPTURA DE FIRMA COMPORTAMENTAL","● LIVE":"● EN VIVO","CLEAR":"LIMPIAR","SAVE SAMPLE":"GUARDAR MUESTRA","LIVE IDENTITY VERIFICATION":"VERIFICACIÓN DE IDENTIDAD EN VIVO","AUTHENTICATE SIGNATURE":"AUTENTICAR FIRMA","KINEMATIC ANALYSIS":"ANÁLISIS CINEMÁTICO","PATH DISTANCE":"DISTANCIA DEL RECORRIDO","AVG VELOCITY":"VELOCIDAD MEDIA","PATH EFFICIENCY":"EFICIENCIA DEL RECORRIDO","DURATION":"DURACIÓN","QUANTUM SWAP FIDELITY":"FIDELIDAD SWAP CUÁNTICA","HOW IT WORKS":"CÓMO FUNCIONA","HISTORY":"HISTORIAL","AUDIT TRAIL":"REGISTRO DE AUDITORÍA","AUTHENTICATION HISTORY":"HISTORIAL DE AUTENTICACIÓN","TIME":"HORA","PROFILE":"PERFIL","SCORE":"PUNTUACIÓN","SHAPE":"FORMA","BEHAVIOUR":"COMPORTAMIENTO","QUANTUM":"CUÁNTICO","RESULT":"RESULTADO","SECURITY":"SEGURIDAD","SECURITY ARCHITECTURE":"ARQUITECTURA DE SEGURIDAD","BEHAVIOURAL BIOMETRICS":"BIOMETRÍA DEL COMPORTAMIENTO","MULTI-STROKE CAPTURE":"CAPTURA MULTITRAZO","MULTI-SAMPLE BASELINE":"LÍNEA BASE MULTIMUESTRA","POST-QUANTUM SECURITY":"SEGURIDAD POSCUÁNTICA","CONTROLLED GAUSSIAN PERTURBATION":"PERTURBACIÓN GAUSSIANA CONTROLADA","HYBRID QUANTUM COMPUTATION":"COMPUTACIÓN CUÁNTICA HÍBRIDA","CRYPTOGRAPHIC AUDIT LAYER":"CAPA DE AUDITORÍA CRIPTOGRÁFICA","VERIFICATION THRESHOLD":"UMBRAL DE VERIFICACIÓN","PHYSICAL QPU VALIDATION":"VALIDACIÓN EN QPU FÍSICA"},
+      de:{"◈ HOLOGRAPHIC CORE":"◈ HOLOGRAFISCHER KERN","◎ PROFILES":"◎ PROFILE","✦ REGISTER IDENTITY":"✦ IDENTITÄT REGISTRIEREN","⌁ AUTHENTICATE":"⌁ AUTHENTIFIZIEREN","▣ HISTORY":"▣ VERLAUF","⬡ SECURITY":"⬡ SICHERHEIT","LANGUAGE":"SPRACHE","+ CREATE NEW PROFILE":"+ NEUES PROFIL ERSTELLEN","PROFILE NAME":"PROFILNAME","CREATE PROFILE":"PROFIL ERSTELLEN","ACTIVE PROFILE":"AKTIVES PROFIL","NO PROFILE SELECTED":"KEIN PROFIL AUSGEWÄHLT","REGISTER":"REGISTRIEREN","IDENTITY ENROLLMENT":"IDENTITÄTSREGISTRIERUNG","BEHAVIOURAL SIGNATURE CAPTURE":"VERHALTENSBASIERTE SIGNATURERFASSUNG","● LIVE":"● LIVE","CLEAR":"LÖSCHEN","SAVE SAMPLE":"BEISPIEL SPEICHERN","LIVE IDENTITY VERIFICATION":"LIVE-IDENTITÄTSVERIFIZIERUNG","AUTHENTICATE SIGNATURE":"SIGNATUR AUTHENTIFIZIEREN","KINEMATIC ANALYSIS":"KINEMATISCHE ANALYSE","PATH DISTANCE":"WEGESTRECKE","AVG VELOCITY":"DURCHSCHNITTSGESCHWINDIGKEIT","PATH EFFICIENCY":"WEGEFFIZIENZ","DURATION":"DAUER","QUANTUM SWAP FIDELITY":"QUANTEN-SWAP-FIDELITÄT","HOW IT WORKS":"SO FUNKTIONIERT ES","HISTORY":"VERLAUF","AUDIT TRAIL":"AUDIT-PROTOKOLL","AUTHENTICATION HISTORY":"AUTHENTIFIZIERUNGSVERLAUF","TIME":"ZEIT","PROFILE":"PROFIL","SCORE":"PUNKTZAHL","SHAPE":"FORM","BEHAVIOUR":"VERHALTEN","QUANTUM":"QUANTEN","RESULT":"ERGEBNIS","SECURITY":"SICHERHEIT","SECURITY ARCHITECTURE":"SICHERHEITSARCHITEKTUR","BEHAVIOURAL BIOMETRICS":"VERHALTENSBIOMETRIE","MULTI-STROKE CAPTURE":"MEHRSTRICH-ERFASSUNG","MULTI-SAMPLE BASELINE":"MEHRFACH-BASISPROFIL","POST-QUANTUM SECURITY":"POSTQUANTENSICHERHEIT","CONTROLLED GAUSSIAN PERTURBATION":"KONTROLLIERTE GAUSSSCHE PERTURBATION","HYBRID QUANTUM COMPUTATION":"HYBRIDE QUANTENBERECHNUNG","CRYPTOGRAPHIC AUDIT LAYER":"KRYPTOGRAFISCHE AUDITSCHICHT","VERIFICATION THRESHOLD":"VERIFIZIERUNGSSCHWELLE","PHYSICAL QPU VALIDATION":"VALIDIERUNG AUF PHYSISCHEM QPU"},
+      ru:{"◈ HOLOGRAPHIC CORE":"◈ ГОЛОГРАФИЧЕСКОЕ ЯДРО","◎ PROFILES":"◎ ПРОФИЛИ","✦ REGISTER IDENTITY":"✦ ЗАРЕГИСТРИРОВАТЬ ЛИЧНОСТЬ","⌁ AUTHENTICATE":"⌁ АУТЕНТИФИКАЦИЯ","▣ HISTORY":"▣ ИСТОРИЯ","⬡ SECURITY":"⬡ БЕЗОПАСНОСТЬ","LANGUAGE":"ЯЗЫК","+ CREATE NEW PROFILE":"+ СОЗДАТЬ НОВЫЙ ПРОФИЛЬ","PROFILE NAME":"ИМЯ ПРОФИЛЯ","CREATE PROFILE":"СОЗДАТЬ ПРОФИЛЬ","ACTIVE PROFILE":"АКТИВНЫЙ ПРОФИЛЬ","NO PROFILE SELECTED":"ПРОФИЛЬ НЕ ВЫБРАН","REGISTER":"РЕГИСТРАЦИЯ","IDENTITY ENROLLMENT":"РЕГИСТРАЦИЯ ЛИЧНОСТИ","BEHAVIOURAL SIGNATURE CAPTURE":"ЗАХВАТ ПОВЕДЕНЧЕСКОЙ ПОДПИСИ","● LIVE":"● В ЭФИРЕ","CLEAR":"ОЧИСТИТЬ","SAVE SAMPLE":"СОХРАНИТЬ ОБРАЗЕЦ","LIVE IDENTITY VERIFICATION":"ПРОВЕРКА ЛИЧНОСТИ В РЕАЛЬНОМ ВРЕМЕНИ","AUTHENTICATE SIGNATURE":"АУТЕНТИФИЦИРОВАТЬ ПОДПИСЬ","KINEMATIC ANALYSIS":"КИНЕМАТИЧЕСКИЙ АНАЛИЗ","PATH DISTANCE":"ДЛИНА ТРАЕКТОРИИ","AVG VELOCITY":"СРЕДНЯЯ СКОРОСТЬ","PATH EFFICIENCY":"ЭФФЕКТИВНОСТЬ ТРАЕКТОРИИ","DURATION":"ДЛИТЕЛЬНОСТЬ","QUANTUM SWAP FIDELITY":"КВАНТОВАЯ SWAP-ФИДЕЛЬНОСТЬ","HOW IT WORKS":"КАК ЭТО РАБОТАЕТ","HISTORY":"ИСТОРИЯ","AUDIT TRAIL":"ЖУРНАЛ АУДИТА","AUTHENTICATION HISTORY":"ИСТОРИЯ АУТЕНТИФИКАЦИИ","TIME":"ВРЕМЯ","PROFILE":"ПРОФИЛЬ","SCORE":"ОЦЕНКА","SHAPE":"ФОРМА","BEHAVIOUR":"ПОВЕДЕНИЕ","QUANTUM":"КВАНТОВЫЙ","RESULT":"РЕЗУЛЬТАТ","SECURITY":"БЕЗОПАСНОСТЬ","SECURITY ARCHITECTURE":"АРХИТЕКТУРА БЕЗОПАСНОСТИ","BEHAVIOURAL BIOMETRICS":"ПОВЕДЕНЧЕСКАЯ БИОМЕТРИЯ","MULTI-STROKE CAPTURE":"МНОГОШТРИХОВЫЙ ЗАХВАТ","MULTI-SAMPLE BASELINE":"БАЗОВЫЙ ПРОФИЛЬ ИЗ НЕСКОЛЬКИХ ОБРАЗЦОВ","POST-QUANTUM SECURITY":"ПОСТКВАНТОВАЯ БЕЗОПАСНОСТЬ","CONTROLLED GAUSSIAN PERTURBATION":"КОНТРОЛИРУЕМОЕ ГАУССОВО ВОЗМУЩЕНИЕ","HYBRID QUANTUM COMPUTATION":"ГИБРИДНЫЕ КВАНТОВЫЕ ВЫЧИСЛЕНИЯ","CRYPTOGRAPHIC AUDIT LAYER":"КРИПТОГРАФИЧЕСКИЙ СЛОЙ АУДИТА","VERIFICATION THRESHOLD":"ПОРОГ ВЕРИФИКАЦИИ","PHYSICAL QPU VALIDATION":"ВАЛИДАЦИЯ НА ФИЗИЧЕСКОМ QPU"}
+    };
+
+    /* For the remaining languages, provide an offline navigation/core pack.
+       Longer explanatory paragraphs keep their English source when a remote
+       translation service is unavailable. This is preferable to a broken UI. */
+    const mini={
+      zh:["全息核心","配置文件","注册身份","身份验证","历史记录","安全","语言"],
+      ja:["ホログラフィックコア","プロファイル","IDを登録","認証","履歴","セキュリティ","言語"],
+      ko:["홀로그램 코어","프로필","신원 등록","인증","기록","보안","언어"],
+      ar:["النواة الهولوغرافية","الملفات الشخصية","تسجيل الهوية","المصادقة","السجل","الأمان","اللغة"],
+      bn:["হলোগ্রাফিক কোর","প্রোফাইল","পরিচয় নিবন্ধন","প্রমাণীকরণ","ইতিহাস","নিরাপত্তা","ভাষা"],
+      pt:["NÚCLEO HOLOGRÁFICO","PERFIS","REGISTRAR IDENTIDADE","AUTENTICAR","HISTÓRICO","SEGURANÇA","IDIOMA"],
+      it:["NUCLEO OLOGRAFICO","PROFILI","REGISTRA IDENTITÀ","AUTENTICARE","CRONOLOGIA","SICUREZZA","LINGUA"],
+      tr:["HOLOGRAFİK ÇEKİRDEK","PROFİLLER","KİMLİK KAYDET","KİMLİK DOĞRULA","GEÇMİŞ","GÜVENLİK","DİL"],
+      id:["INTI HOLOGRAFIS","PROFIL","DAFTARKAN IDENTITAS","AUTENTIKASI","RIWAYAT","KEAMANAN","BAHASA"],
+      mr:["होलोग्राफिक कोअर","प्रोफाइल","ओळख नोंदवा","प्रमाणीकरण","इतिहास","सुरक्षा","भाषा"],
+      ta:["ஹோலோகிராபிக் கோர்","சுயவிவரங்கள்","அடையாளத்தைப் பதிவு செய்","அங்கீகரி","வரலாறு","பாதுகாப்பு","மொழி"],
+      te:["హోలోగ్రాఫిక్ కోర్","ప్రొఫైల్స్","గుర్తింపును నమోదు చేయండి","ధృవీకరించండి","చరిత్ర","భద్రత","భాష"],
+      gu:["હોલોગ્રાફિક કોર","પ્રોફાઇલ્સ","ઓળખ નોંધણી","પ્રમાણીકરણ","ઇતિહાસ","સુરક્ષા","ભાષા"],
+      pa:["ਹੋਲੋਗ੍ਰਾਫਿਕ ਕੋਰ","ਪ੍ਰੋਫਾਈਲ","ਪਛਾਣ ਦਰਜ ਕਰੋ","ਪ੍ਰਮਾਣਿਤ ਕਰੋ","ਇਤਿਹਾਸ","ਸੁਰੱਖਿਆ","ਭਾਸ਼ਾ"],
+      ur:["ہولوگرافک کور","پروفائلز","شناخت رجسٹر کریں","تصدیق کریں","تاریخ","سیکیورٹی","زبان"]
+    };
+    if(packs[lang]&&packs[lang][value]) return packs[lang][value];
+    const miniKeys=["◈ HOLOGRAPHIC CORE","◎ PROFILES","✦ REGISTER IDENTITY","⌁ AUTHENTICATE","▣ HISTORY","⬡ SECURITY","LANGUAGE"];
+    if(mini[lang]){
+      const i=miniKeys.indexOf(value);
+      if(i>=0) return mini[lang][i];
+    }
+    if(common[value]){
+      /* Preserve useful English fallback vocabulary rather than returning
+         an empty string when the optional online service is unavailable. */
+    }
+
+    const providers=[
+      async()=>{
+        const url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(value)+"&langpair=en|"+encodeURIComponent(lang);
+        const response=await fetch(url,{method:"GET",mode:"cors",cache:"no-store"});
+        if(!response.ok) throw new Error("MyMemory HTTP "+response.status);
+        const data=await response.json();
+        const translated=data&&data.responseData&&data.responseData.translatedText?String(data.responseData.translatedText).trim():"";
+        if(!translated) throw new Error("MyMemory empty translation");
+        return translated;
+      },
+      async()=>{
+        const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+encodeURIComponent(lang)+"&dt=t&q="+encodeURIComponent(value);
+        const response=await fetch(url,{method:"GET",mode:"cors",cache:"no-store"});
+        if(!response.ok) throw new Error("Google HTTP "+response.status);
+        const data=await response.json();
+        const translated=Array.isArray(data)&&Array.isArray(data[0])?data[0].map(part=>part&&part[0]?part[0]:"").join("").trim():"";
+        if(!translated) throw new Error("Google empty translation");
+        return translated;
+      }
+    ];
+    for(const provider of providers){
+      try{
+        const translated=await provider();
+        if(translated){cache.set(key,translated);return translated;}
+      }catch(error){}
+    }
+    return value;
+  }
+
+  function collect(){
+    const text=[];
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){
+      const node=walker.currentNode;
+      const parent=node.parentElement;
+      if(!parent||skipElement(parent)) continue;
+      const original=rememberNode(node);
+      if(!normalize(original)) continue;
+      text.push(node);
+    }
+
+    const attrs=[];
+    document.querySelectorAll("input,textarea,button,[aria-label],[title],select").forEach(el=>{
+      if(skipElement(el)) return;
+      ["placeholder","aria-label","title"].forEach(attr=>{
+        if(!el.hasAttribute(attr)) return;
+        const original=rememberAttribute(el,attr);
+        if(!normalize(original)) return;
+        attrs.push({el,attr,original});
+      });
+    });
+    return {text,attrs};
+  }
+
+  async function translateDOM(){
+    if(translating) return;
+    translating=true;
+    const myGeneration=generation;
+    try{
+      const items=collect();
+
+      /* English is the canonical source language. */
+      if(current==="en"){
+        items.text.forEach(node=>{
+          const original=originals.get(node);
+          if(original!==undefined) node.nodeValue=original;
+        });
+        items.attrs.forEach(({el,attr,original})=>el.setAttribute(attr,original));
+        return;
+      }
+
+      /*
+         Translate in controlled batches. The previous implementation sent
+         one network request per text node, which is both slow and easy for
+         a translation service to rate-limit. AXION can have many dynamic
+         nodes, so this keeps requests bounded.
+      */
+      const batchSize=5;
+      for(let i=0;i<items.text.length;i+=batchSize){
+        if(myGeneration!==generation) return;
+        const batch=items.text.slice(i,i+batchSize);
+        const translated=await Promise.all(batch.map(node=>translateOne(originals.get(node),current)));
+        batch.forEach((node,index)=>{
+          if(myGeneration!==generation) return;
+          const original=originals.get(node);
+          node.nodeValue=preserveWhitespace(original,translated[index]);
+        });
+      }
+
+      for(const item of items.attrs){
+        if(myGeneration!==generation) return;
+        const translated=await translateOne(item.original,current);
+        item.el.setAttribute(item.attr,translated);
+      }
+    }finally{
+      translating=false;
+      /* If the user changed language while this pass was running, immediately
+         start a fresh pass against the new language. */
+      if(myGeneration!==generation) schedule();
+    }
+  }
+
+  function schedule(){
+    clearTimeout(scheduled);
+    scheduled=setTimeout(()=>translateDOM(),250);
+  }
+
+  function setLanguage(lang){
+    if(!LANGUAGES[lang]) lang="en";
+    current=lang;
+    generation++;
+    localStorage.setItem("AXION_LANGUAGE",lang);
+    document.documentElement.lang=lang;
+    document.documentElement.dir=(lang==="ar"||lang==="ur")?"rtl":"ltr";
+    const select=document.getElementById("language-select");
+    if(select&&select.value!==lang) select.value=lang;
+    schedule();
+  }
+
+  function init(){
+    const select=document.getElementById("language-select");
+    if(select) select.addEventListener("change",()=>setLanguage(select.value));
+
+    const saved=localStorage.getItem("AXION_LANGUAGE");
+    current=LANGUAGES[saved]?saved:"en";
+    document.documentElement.lang=current;
+    document.documentElement.dir=(current==="ar"||current==="ur")?"rtl":"ltr";
+    if(select) select.value=current;
+    schedule();
+
+    observer=new MutationObserver(mutations=>{
+      /* Ignore mutations caused by our own translation pass. */
+      if(translating) return;
+      for(const mutation of mutations){
+        if(mutation.type==="childList"||mutation.type==="characterData"||
+           (mutation.type==="attributes"&&["placeholder","aria-label","title"].includes(mutation.attributeName))){
+          schedule();
+          return;
+        }
+      }
+    });
+
+    observer.observe(document.body,{
+      childList:true,
+      subtree:true,
+      characterData:true,
+      attributes:true,
+      attributeFilter:["placeholder","aria-label","title"]
+    });
+  }
+
+  window.AXION_I18N={
+    setLanguage,
+    translateDOM,
+    languages:LANGUAGES,
+    clearTranslationCache:()=>cache.clear()
+  };
+
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
+  else init();
+})();
+
+/* ============================================================
+   AXION DATABASE
+   ============================================================ */
+
+const STORAGE_KEY =
+"AXION_BEHAVIOURAL_DATABASE_V2";
+
+let records=[];
+let activeId=null;
+
+const canvases={};
+
+
+/* ============================================================
+   DATABASE FUNCTIONS
+   ============================================================ */
+
+function loadDatabase(){
+
+try{
+
+const saved=
+localStorage.getItem(STORAGE_KEY);
+
+if(!saved){
+records=[];
+return;
+}
+
+const parsed=
+JSON.parse(saved);
+
+records=
+Array.isArray(parsed)
+? parsed
+: [];
+
+}
+catch(error){
+
+console.error(
+"AXION DATABASE LOAD ERROR",
+error
+);
+
+records=[];
+
+}
+
+}
+
+
+function saveDatabase(){
+
+try{
+
+localStorage.setItem(
+STORAGE_KEY,
+JSON.stringify(records)
+);
+
+return true;
+
+}
+catch(error){
+
+console.error(
+"AXION DATABASE SAVE ERROR",
+error
+);
+
+return false;
+
+}
+
+}
+
+
+function generateId(){
+
+return "profile_"+Date.now()+"_"+
+Math.random()
+.toString(36)
+.substring(2,9);
+
+}
+
+
+function activeRecord(){
+
+return records.find(
+r=>r.id===activeId
+);
+
+}
+
+
+function parseData(record){
+
+if(!record){
+
+return{
+samples:[],
+history:[]
+};
+
+}
+
+return{
+
+samples:
+Array.isArray(record.samples)
+? record.samples
+: [],
+
+history:
+Array.isArray(record.history)
+? record.history
+: []
+
+};
+
+}
+
+
+/* ============================================================
+   NOTICE
+   ============================================================ */
+
+function setNotice(id,text,tone="var(--peach)"){
+
+const element=
+document.getElementById(id);
+
+element.textContent=text;
+
+element.style.borderColor=tone;
+
+element.classList.add("show");
+
+clearTimeout(element._timer);
+
+element._timer=
+setTimeout(
+()=>{
+element.classList.remove("show");
+},
+4200
+);
+
+}
+
+
+/* ============================================================
+   SAFE HTML
+   ============================================================ */
+
+function escapeHTML(value){
+
+return String(value)
+
+.replaceAll("&","&amp;")
+.replaceAll("<","&lt;")
+.replaceAll(">","&gt;")
+.replaceAll('"',"&quot;")
+.replaceAll("'","&#039;");
+
+}
+
+
+/* ============================================================
+   PROFILE RENDERING
+   ============================================================ */
+
+function renderProfiles(){
+
+const list=
+document.getElementById("profile-list");
+
+list.replaceChildren();
+
+records.forEach(record=>{
+
+const data=
+parseData(record);
+
+const count=
+data.samples.length;
+
+const card=
+document.createElement("article");
+
+card.className=
+"profile-card";
+
+if(record.id===activeId){
+
+card.classList.add("selected");
+
+}
+
+card.innerHTML=`
+
+<p class="mono text-[10px] text-[#D8B7A8]">
+BEHAVIOURAL BASELINE
+</p>
+
+<h3 class="mt-3 text-xl font-semibold">
+${escapeHTML(record.name)}
+</h3>
+
+<p class="mono mt-3 text-[11px] text-[#ffcb81]">
+${count} / 5 SAMPLES
+</p>
+
+<p class="mono mt-2 text-[11px] text-[#D98A3A]">
+STATUS:
+${count>=5?"READY":"BUILD BASELINE"}
+</p>
+
+<div class="mt-6 flex gap-2">
+
+<button
+class="outline-btn profile-select"
+type="button">
+
+${record.id===activeId
+?"SELECTED"
+:"SELECT PROFILE"}
+
+</button>
+
+<button
+class="outline-btn danger-btn profile-delete"
+type="button">
+
+DELETE ACCOUNT
+
+</button>
+
+</div>
+`;
+
+const selectButton=
+card.querySelector(".profile-select");
+
+selectButton.onclick=()=>{
+
+activeId=record.id;
+
+saveDatabase();
+
+renderAll();
+
+};
+
+const deleteButton=
+card.querySelector(".profile-delete");
+
+deleteButton.onclick=()=>{
+
+if(!confirm(
+`Delete profile "${record.name}"?\n\nThis will remove its samples and authentication history.`
+)){
+
+return;
+
+}
+
+records=
+records.filter(
+r=>r.id!==record.id
+);
+
+if(activeId===record.id){
+
+activeId=
+records.length
+? records[0].id
+: null;
+
+}
+
+saveDatabase();
+
+renderAll();
+
+};
+
+list.appendChild(card);
+
+});
+
+document.getElementById(
+"profiles-empty"
+).style.display=
+records.length
+?"none"
+:"block";
+
+}
+
+
+/* ============================================================
+   HISTORY
+   ============================================================ */
+
+function renderHistory(){
+
+const body=
+document.getElementById(
+"history-body"
+);
+
+body.replaceChildren();
+
+const all=[];
+
+records.forEach(record=>{
+
+const data=
+parseData(record);
+
+data.history.forEach(history=>{
+
+all.push({
+...history,
+name:record.name
+});
+
+});
+
+});
+
+all.sort(
+(a,b)=>
+new Date(b.time)-
+new Date(a.time)
+);
+
+all.forEach(history=>{
+
+const tr=
+document.createElement("tr");
+
+const klass=
+history.result==="VERIFIED"
+?"verified-text"
+:
+history.result==="UNCERTAIN"
+?"uncertain-text"
+:
+"rejected-text";
+
+const date=
+new Date(
+history.time
+).toLocaleString(
+"en-IN",
+{
+dateStyle:"medium",
+timeStyle:"short"
+}
+);
+
+tr.innerHTML=`
+
+<td>${escapeHTML(date)}</td>
+
+<td>${escapeHTML(history.name)}</td>
+
+<td>${history.score}%</td>
+
+<td>${history.shape}%</td>
+
+<td>${history.behaviour}%</td>
+
+<td>${history.quantum ?? "—"}%</td>
+
+<td>
+<span class="badge ${klass}">
+${history.result}
+</span>
+</td>
+
+`;
+
+body.appendChild(tr);
+
+});
+
+document.getElementById(
+"history-empty"
+).style.display=
+all.length
+?"none"
+:"block";
+
+}
+
+
+/* ============================================================
+   GLOBAL RENDER
+   ============================================================ */
+
+function renderAll(){
+
+const record=
+activeRecord();
+
+const data=
+parseData(record);
+
+document.getElementById(
+"active-profile-name"
+).textContent=
+record
+?record.name
+:"NO PROFILE SELECTED";
+
+document.getElementById(
+"baseline-count"
+).textContent=
+`BEHAVIOURAL BASELINE ${data.samples.length} / 5`;
+
+document.getElementById(
+"testing-label"
+).textContent=
+`TESTING AGAINST • ${
+record
+?record.name
+:"NO PROFILE SELECTED"
+}`;
+
+renderProfiles();
+
+renderHistory();
+
+}
+
+
+/* ============================================================
+   MULTI-STROKE CANVAS ENGINE
+   ============================================================ */
+
+function initCanvas(id){
+
+const canvas=
+document.getElementById(id);
+
+const ctx=
+canvas.getContext("2d");
+
+let strokes=[];
+
+let currentStroke=null;
+
+let drawing=false;
+
+
+/* ------------------------------------------------------------
+   CANVAS RESIZE
+   ------------------------------------------------------------ */
+
+function size(){
+
+const rect=
+canvas.getBoundingClientRect();
+
+const ratio=
+window.devicePixelRatio||1;
+
+canvas.width=
+Math.max(1,
+Math.floor(rect.width*ratio)
+);
+
+canvas.height=
+Math.max(1,
+Math.floor(rect.height*ratio)
+);
+
+ctx.setTransform(
+ratio,
+0,
+0,
+ratio,
+0,
+0
+);
+
+draw();
+
+}
+
+
+/* ------------------------------------------------------------
+   DRAW EVERY STROKE
+   ------------------------------------------------------------ */
+
+function draw(){
+
+const rect=canvas.getBoundingClientRect();
+ctx.clearRect(0,0,rect.width,rect.height);
+
+strokes.forEach(stroke=>{
+  if(!stroke||stroke.length===0) return;
+  const xs=stroke.map(p=>p.x), ys=stroke.map(p=>p.y);
+  const minX=Math.min(...xs), maxX=Math.max(...xs);
+  const minY=Math.min(...ys), maxY=Math.max(...ys);
+  const span=Math.max(maxX-minX,maxY-minY);
+
+  /* Dots over i/j and quick pen taps are valid strokes. */
+  if(stroke.length===1 || span<=6){
+    const cx=stroke.reduce((a,p)=>a+p.x,0)/stroke.length;
+    const cy=stroke.reduce((a,p)=>a+p.y,0)/stroke.length;
+    const radius=Math.max(3.2,Math.min(5.5,2.6+span*.22));
+    ctx.beginPath();
+    ctx.arc(cx,cy,radius,0,Math.PI*2);
+    ctx.fillStyle="#4b243f";
+    ctx.shadowBlur=8;
+    ctx.shadowColor="rgba(241,91,181,.35)";
+    ctx.fill();
+    ctx.shadowBlur=0;
+    return;
+  }
+
+  for(let i=1;i<stroke.length;i++){
+    const previous=stroke[i-1], current=stroke[i];
+    const progress=i/Math.max(1,stroke.length-1);
+    const hue=326-progress*70;
+    const alpha=.58+progress*.42;
+    ctx.beginPath();
+    ctx.moveTo(previous.x,previous.y);
+    ctx.lineTo(current.x,current.y);
+    ctx.strokeStyle=`hsla(${hue},55%,22%,${alpha})`;
+    ctx.lineWidth=2.7;
+    ctx.lineCap="round";
+    ctx.lineJoin="round";
+    ctx.shadowBlur=5;
+    ctx.shadowColor="rgba(241,91,181,.16)";
+    ctx.stroke();
+    ctx.shadowBlur=0;
+  }
+});
+
+}
+
+/* ------------------------------------------------------------
+   GET POINTER POSITION
+   ------------------------------------------------------------ */
+
+function getPoint(event){
+
+const rect=
+canvas.getBoundingClientRect();
+
+return{
+
+x:event.clientX-rect.left,
+
+y:event.clientY-rect.top,
+
+t:performance.now()
+
+};
+
+}
+
+
+/* ------------------------------------------------------------
+   POINTER DOWN
+   ------------------------------------------------------------ */
+
+canvas.addEventListener(
+"pointerdown",
+event=>{
+
+event.preventDefault();
+
+drawing=true;
+
+
+/*
+   NEW PEN CONTACT = NEW STROKE
+*/
+
+currentStroke=[];
+
+strokes.push(
+currentStroke
+);
+
+currentStroke.push(
+getPoint(event)
+);
+
+try{
+
+canvas.setPointerCapture(
+event.pointerId
+);
+
+}
+catch(error){}
+
+draw();
+
+updateStrokeInfo();
+
+}
+);
+
+
+/* ------------------------------------------------------------
+   POINTER MOVE
+   ------------------------------------------------------------ */
+
+canvas.addEventListener(
+"pointermove",
+event=>{
+
+if(!drawing||!currentStroke){
+
+return;
+
+}
+
+event.preventDefault();
+
+currentStroke.push(
+getPoint(event)
+);
+
+draw();
+
+
+/*
+   Authentication metrics
+   update continuously.
+*/
+
+if(id==="auth-canvas"){
+
+const feature=
+features(strokes);
+
+if(feature){
+
+showMetrics(feature);
+
+}
+
+}
+
+}
+);
+
+
+/* ------------------------------------------------------------
+   POINTER UP
+   ------------------------------------------------------------ */
+
+function finishStroke(event){
+
+/* Preserve the final pointer position for stylus taps, i/j dots and tiny loops. */
+if(currentStroke && event){
+  const p=getPoint(event);
+  const last=currentStroke[currentStroke.length-1];
+  if(!last || Math.hypot(p.x-last.x,p.y-last.y)>0.1) currentStroke.push(p);
+}
+
+drawing=false;
+draw();
+currentStroke=null;
+
+try{
+
+if(
+event &&
+canvas.hasPointerCapture(
+event.pointerId
+)
+){
+
+canvas.releasePointerCapture(
+event.pointerId
+);
+
+}
+
+}
+catch(error){}
+
+updateStrokeInfo();
+
+}
+
+
+/*
+   VERY IMPORTANT:
+
+   pointerup ONLY ends the current stroke.
+
+   It does NOT clear the canvas.
+*/
+
+canvas.addEventListener(
+"pointerup",
+finishStroke
+);
+
+canvas.addEventListener(
+"pointercancel",
+finishStroke
+);
+
+canvas.addEventListener(
+"pointerleave",
+event=>{
+
+/*
+   We intentionally DON'T stop
+   the drawing merely because the
+   pointer temporarily leaves the
+   canvas.
+
+   Pointer capture keeps tracking
+   the stylus/mouse.
+*/
+
+}
+);
+
+
+/* ------------------------------------------------------------
+   RESIZE
+   ------------------------------------------------------------ */
+
+window.addEventListener(
+"resize",
+size
+);
+
+if(window.ResizeObserver){
+
+new ResizeObserver(
+size
+).observe(
+canvas.parentElement
+);
+
+}
+
+
+/* ------------------------------------------------------------
+   STROKE INFORMATION
+   ------------------------------------------------------------ */
+
+function updateStrokeInfo(){
+
+const infoId=
+id==="register-canvas"
+?"register-stroke-info"
+:"auth-stroke-info";
+
+const element=
+document.getElementById(infoId);
+
+if(!element){
+
+return;
+
+}
+
+const validStrokes=
+strokes.filter(
+stroke=>stroke.length>0
+);
+
+element.textContent=
+`STROKES: ${validStrokes.length} • ${
+drawing
+?"DRAWING"
+:"PEN READY"
+}`;
+
+}
+
+
+/* ------------------------------------------------------------
+   PUBLIC API
+   ------------------------------------------------------------ */
+
+canvases[id]={
+
+clear(){
+
+strokes=[];
+currentStroke=null;
+drawing=false;
+
+draw();
+
+updateStrokeInfo();
+
+},
+
+get(){
+
+return strokes
+.filter(
+stroke=>stroke.length>0
+)
+.map(
+stroke=>stroke.slice()
+);
+
+},
+
+strokeCount(){
+
+return strokes.filter(
+stroke=>stroke.length>0
+).length;
+
+}
+
+};
+
+
+size();
+
+}
+
+
+/* ============================================================
+   MULTI-STROKE FEATURE EXTRACTION
+   ============================================================ */
+
+function features(strokes){
+
+if(!Array.isArray(strokes)){
+
+return null;
+
+}
+
+
+/*
+   Remove empty strokes.
+*/
+
+const validStrokes=
+strokes.filter(
+stroke=>
+Array.isArray(stroke)&&
+stroke.length>0
+);
+
+
+if(!validStrokes.length){
+
+return null;
+
+}
+
+
+const allPoints=
+validStrokes.flat();
+
+
+if(allPoints.length<2){
+
+return null;
+
+}
+
+
+let distance=0;
+
+const velocities=[];
+
+
+/*
+   IMPORTANT:
+
+   Distance is calculated INSIDE each
+   stroke only.
+
+   We do NOT connect the end of one
+   stroke to the beginning of another.
+
+   This correctly represents a pen lift.
+*/
+
+validStrokes.forEach(
+stroke=>{
+
+for(
+let i=1;
+i<stroke.length;
+i++
+){
+
+const a=
+stroke[i-1];
+
+const b=
+stroke[i];
+
+const dx=
+b.x-a.x;
+
+const dy=
+b.y-a.y;
+
+const d=
+Math.hypot(dx,dy);
+
+const dt=
+Math.max(
+1,
+b.t-a.t
+);
+
+distance+=d;
+
+velocities.push(
+d/dt
+);
+
+}
+
+}
+);
+
+
+/*
+   Bounding box includes every stroke.
+*/
+
+const xs=
+allPoints.map(
+p=>p.x
+);
+
+const ys=
+allPoints.map(
+p=>p.y
+);
+
+const width=
+Math.max(...xs)-
+Math.min(...xs);
+
+const height=
+Math.max(...ys)-
+Math.min(...ys);
+
+
+/*
+   Total elapsed duration includes
+   the time between pen lifts.
+
+   This is useful because natural
+   signing has temporal behaviour.
+*/
+
+const firstTime=
+Math.min(
+...allPoints.map(
+p=>p.t
+)
+);
+
+const lastTime=
+Math.max(
+...allPoints.map(
+p=>p.t
+)
+);
+
+const duration=
+lastTime-firstTime;
+
+
+/*
+   Total actual writing time.
+*/
+
+let activeDuration=0;
+
+validStrokes.forEach(
+stroke=>{
+
+if(stroke.length>=2){
+
+activeDuration+=
+stroke[stroke.length-1].t-
+stroke[0].t;
+
+}
+
+});
+
+
+const velocity=
+velocities.length
+?
+velocities.reduce(
+(a,b)=>a+b,
+0
+)/velocities.length
+:0;
+
+
+/*
+   Efficiency:
+
+   total movement / bounding-box
+   diagonal.
+
+   Unlike the old method, we don't
+   falsely connect separate strokes.
+*/
+
+const diagonal=
+Math.hypot(
+width,
+height
+);
+
+const efficiency=
+diagonal/
+Math.max(
+1,
+distance
+);
+
+
+/*
+   Aspect ratio.
+*/
+
+const aspect=
+width/
+Math.max(
+1,
+height
+);
+
+
+/*
+   Stroke count is itself behavioural.
+*/
+
+const strokeCount=
+validStrokes.length;
+
+
+/*
+   Point sampling across the entire
+   signature for future geometric
+   comparison.
+*/
+
+const sampled=[];
+
+const flatCount=
+allPoints.length;
+
+const step=
+Math.max(
+1,
+Math.floor(
+flatCount/40
+)
+);
+
+for(
+let i=0;
+i<flatCount;
+i+=step
+){
+
+sampled.push(
+allPoints[i]
+);
+
+}
+
+
+const featureObject={
+
+dist:distance,
+
+duration:duration,
+
+activeDuration:activeDuration,
+
+w:width,
+
+h:height,
+
+aspect:aspect,
+
+velocity:velocity,
+
+eff:efficiency,
+
+strokeCount:strokeCount,
+
+points:sampled,
+
+shapeVector:buildShapeVector(validStrokes),
+
+securityVector:buildSecurityRepresentation({
+  aspect:aspect,
+  eff:efficiency,
+  velocity:velocity,
+  duration:duration,
+  dist:distance,
+  strokeCount:strokeCount,
+  activeDuration:activeDuration,
+  w:width,
+  h:height
+}),
+
+quantumVector:null
+
+};
+
+featureObject.quantumVector=quantumFeatureVector(featureObject);
+return featureObject;
+
+}
+
+
+/* ============================================================
+   SIGNATURE SHAPE FINGERPRINT
+   ============================================================ */
+
+function buildShapeVector(strokes){
+
+const valid=strokes.filter(
+stroke=>Array.isArray(stroke)&&stroke.length>0
+);
+
+if(!valid.length){
+return null;
+}
+
+const cleaned=valid.map(stroke=>{
+const out=[];
+for(const p of stroke){
+if(!out.length || Math.hypot(p.x-out[out.length-1].x,p.y-out[out.length-1].y)>0.5){
+out.push(p);
+}
+}
+return out;
+}).filter(stroke=>stroke.length>0);
+
+if(!cleaned.length){
+return null;
+}
+
+const all=cleaned.flat();
+const minX=Math.min(...all.map(p=>p.x));
+const maxX=Math.max(...all.map(p=>p.x));
+const minY=Math.min(...all.map(p=>p.y));
+const maxY=Math.max(...all.map(p=>p.y));
+const scale=Math.max(maxX-minX,maxY-minY,1);
+const N=16;
+
+function resample(stroke){
+if(stroke.length===1){
+return Array.from({length:N},()=>[
+(stroke[0].x-minX)/scale,
+(stroke[0].y-minY)/scale
+]);
+}
+
+const cumulative=[0];
+for(let i=1;i<stroke.length;i++){
+cumulative.push(
+ cumulative[i-1]+Math.hypot(
+ stroke[i].x-stroke[i-1].x,
+ stroke[i].y-stroke[i-1].y
+ )
+);
+}
+
+const total=cumulative[cumulative.length-1];
+if(total<=0){
+return Array.from({length:N},()=>[
+(stroke[0].x-minX)/scale,
+(stroke[0].y-minY)/scale
+]);
+}
+
+const out=[];
+for(let k=0;k<N;k++){
+const target=total*k/(N-1);
+let j=1;
+while(j<cumulative.length && cumulative[j]<target){j++;}
+if(j>=cumulative.length) j=cumulative.length-1;
+const a=stroke[j-1];
+const b=stroke[j];
+const span=Math.max(0.000001,cumulative[j]-cumulative[j-1]);
+const t=(target-cumulative[j-1])/span;
+const x=a.x+(b.x-a.x)*t;
+const y=a.y+(b.y-a.y)*t;
+
+out.push([
+(x-minX)/scale,
+(y-minY)/scale
+]);
+}
+return out;
+}
+
+return cleaned.map(resample);
+}
+
+function geometrySimilarity(a,b){
+/*
+   Human signatures are not replayed point-for-point. A genuine user
+   can change speed, pen-lift timing, stroke segmentation and pressure.
+   We therefore compare the trajectory in two ways:
+   1) stroke-aware comparison when the same stroke structure exists;
+   2) a flattened trajectory comparison so harmless pen-lift differences
+      do not turn a genuine signature into an automatic zero.
+*/
+if(!Array.isArray(a)||!Array.isArray(b)||!a.length||!b.length){
+return 0;
+}
+
+function directDistance(pa,pb){
+let sum=0;
+const count=Math.min(pa.length,pb.length);
+if(!count) return 1;
+for(let i=0;i<count;i++){
+sum+=Math.hypot(pa[i][0]-pb[i][0],pa[i][1]-pb[i][1]);
+}
+return sum/count;
+}
+
+function dtwDistance(pa,pb){
+if(!pa.length||!pb.length) return 1;
+const n=pa.length,m=pb.length;
+const dp=Array.from({length:n+1},()=>Array(m+1).fill(Infinity));
+dp[0][0]=0;
+for(let i=1;i<=n;i++){
+for(let j=1;j<=m;j++){
+const d=Math.hypot(pa[i-1][0]-pb[j-1][0],pa[i-1][1]-pb[j-1][1]);
+dp[i][j]=d+Math.min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1]);
+}
+}
+return dp[n][m]/(n+m-1);
+}
+
+function pairScore(pa,pb){
+const direct=Math.exp(-directDistance(pa,pb)/0.24);
+const dtw=Math.exp(-dtwDistance(pa,pb)/0.27);
+return Math.max(0,Math.min(1,direct*.40+dtw*.60));
+}
+
+/* Stroke-aware score. */
+let strokeAware=0;
+const shared=Math.min(a.length,b.length);
+if(shared){
+for(let s=0;s<shared;s++){
+if(Array.isArray(a[s])&&Array.isArray(b[s])&&a[s].length&&b[s].length){
+strokeAware+=pairScore(a[s],b[s]);
+}
+}
+strokeAware/=shared;
+}
+
+/* Flattened score. This prevents different pen-lift segmentation from
+   becoming a false zero while retaining the position-normalized shape. */
+const flatA=a.flat().filter(p=>Array.isArray(p)&&p.length>=2);
+const flatB=b.flat().filter(p=>Array.isArray(p)&&p.length>=2);
+const flatScore=flatA.length&&flatB.length?pairScore(flatA,flatB):0;
+
+/* Same stroke structure gets extra weight; different structure still works. */
+const structureBonus=(a.length===b.length)?0.15:0;
+return Math.max(0,Math.min(1,strokeAware*.55+flatScore*.45+structureBonus));
+}
+
+
+/* ============================================================
+   METRICS
+   ============================================================ */
+
+function showMetrics(feature){
+
+if(!feature){
+
+return;
+
+}
+
+document.getElementById(
+"metric-distance"
+).textContent=
+Math.round(feature.dist)+" px";
+
+document.getElementById(
+"metric-velocity"
+).textContent=
+feature.velocity.toFixed(2);
+
+document.getElementById(
+"metric-efficiency"
+).textContent=
+Math.round(
+Math.min(
+1,
+feature.eff
+)*100
+)+"%";
+
+document.getElementById(
+"metric-duration"
+).textContent=
+Math.round(
+feature.duration
+)+" ms";
+
+}
+
+
+/* ============================================================
+   HYBRID QUANTUM FEATURE LAYER
+   ============================================================ */
+/* ============================================================
+   POST-QUANTUM SECURITY REPRESENTATION
+   ============================================================ */
+
+function hashSeed(text){
+  let h=2166136261>>>0;
+  for(let i=0;i<text.length;i++){
+    h^=text.charCodeAt(i);
+    h=Math.imul(h,16777619);
+  }
+  return h>>>0;
+}
+
+function seededUniform(seed){
+  let x=(seed>>>0)||1;
+  x^=x<<13; x^=x>>>17; x^=x<<5;
+  return ((x>>>0)%1000000)/1000000;
+}
+
+function gaussianPair(seed){
+  const u1=Math.max(1e-9,seededUniform(seed));
+  const u2=Math.max(1e-9,seededUniform((seed^0x9e3779b9)>>>0));
+  const r=Math.sqrt(-2*Math.log(u1));
+  const t=2*Math.PI*u2;
+  return [r*Math.cos(t),r*Math.sin(t)];
+}
+
+function buildSecurityRepresentation(feature){
+  if(!feature)return null;
+  const norm=(x,scale)=>{x=Number(x)||0;return x/(Math.abs(x)+scale);};
+  const raw=[
+    norm(feature.aspect,1),
+    Math.max(-1,Math.min(1,Number(feature.eff)||0)),
+    norm(feature.velocity,1),
+    norm(feature.duration,1000),
+    norm(feature.dist,800),
+    norm(feature.strokeCount,4),
+    norm(feature.activeDuration,1000),
+    norm(feature.w/Math.max(1,feature.h),1)
+  ];
+
+  /* Small integer basis: lattice-inspired, not a standard PQC primitive. */
+  const B=[
+    [4,1,0,0,1,0,0,0],
+    [1,4,1,0,0,1,0,0],
+    [0,1,4,1,0,0,1,0],
+    [0,0,1,4,1,0,0,1],
+    [1,0,0,1,4,1,0,0],
+    [0,1,0,0,1,4,1,0],
+    [0,0,1,0,0,1,4,1],
+    [0,0,0,1,1,0,1,4]
+  ];
+  const z=raw.map(v=>Math.round(v*64));
+  const lattice=B.map(row=>row.reduce((sum,v,i)=>sum+v*z[i],0));
+
+  const seed=hashSeed(raw.map(v=>v.toFixed(6)).join('|'));
+  const sigma=1.25;
+  const noisy=lattice.map((v,i)=>{
+    const g=gaussianPair((seed+i*2654435761)>>>0);
+    return v+g[0]*sigma;
+  });
+
+  /* Modular reduction gives a compact bounded representation. */
+  const q=257;
+  const modular=noisy.map(v=>{
+    const r=((Math.round(v)%q)+q)%q;
+    return r;
+  });
+  const centered=modular.map(v=>(v-(q-1)/2)/((q-1)/2));
+
+  return {
+    raw,
+    lattice,
+    noisy,
+    modular,
+    vector:centered,
+    sigma,
+    modulus:q,
+    seed
+  };
+}
+
+/* ============================================================
+   FULL LOCAL QUANTUM STATE-VECTOR CORE
+   4-qubit behavioural state + 9-qubit SWAP-test simulation.
+   This is genuine quantum-circuit mathematics executed locally,
+   not a claim that the browser itself contains quantum hardware.
+   ============================================================ */
+
+function applyRy(state,q,angle,n=4){
+  const bit=1<<q;
+  const c=Math.cos(angle/2),s=Math.sin(angle/2);
+  for(let base=0;base<state.length;base+=bit*2){
+    for(let j=0;j<bit;j++){
+      const i0=base+j,i1=i0+bit,a=state[i0],b=state[i1];
+      state[i0]={re:c*a.re-s*b.re,im:c*a.im-s*b.im};
+      state[i1]={re:s*a.re+c*b.re,im:s*a.im+c*b.im};
+    }
+  }
+}
+
+function applyRz(state,q,angle){
+  const bit=1<<q;
+  const p=Math.cos(angle/2),s=Math.sin(angle/2);
+  for(let i=0;i<state.length;i++) if((i&bit)===0){
+    const j=i|bit,a=state[i],b=state[j];
+    state[i]={re:a.re*p+a.im*s,im:a.im*p-a.re*s};
+    state[j]={re:b.re*p-b.im*s,im:b.im*p+b.re*s};
+  }
+}
+
+function applyCnot(state,control,target){
+  const cb=1<<control,tb=1<<target;
+  for(let i=0;i<state.length;i++){
+    if((i&cb)!==0 && (i&tb)===0){
+      const j=i|tb,t=state[i]; state[i]=state[j]; state[j]=t;
+    }
+  }
+}
+
+function quantumFeatureVector(feature){
+  if(!feature)return null;
+  const sec=feature.securityVector || buildSecurityRepresentation(feature);
+  const v=sec ? sec.vector : [0,0,0,0];
+  const angles=v.slice(0,4).map(x=>((Number(x)+1)/2)*Math.PI);
+  const state=Array.from({length:16},()=>({re:0,im:0}));
+  state[0].re=1;
+  for(let q=0;q<4;q++) applyRy(state,q,angles[q]);
+  applyCnot(state,0,1);
+  applyCnot(state,1,2);
+  applyCnot(state,2,3);
+  applyRz(state,0,angles[0]*0.37);
+  applyRz(state,2,angles[2]*0.23);
+  return state;
+}
+
+function hadamard(state,q){
+  const bit=1<<q, inv=Math.SQRT1_2;
+  for(let base=0;base<state.length;base+=bit*2){
+    for(let j=0;j<bit;j++){
+      const i0=base+j,i1=i0+bit,a=state[i0],b=state[i1];
+      state[i0]={re:(a.re+b.re)*inv,im:(a.im+b.im)*inv};
+      state[i1]={re:(a.re-b.re)*inv,im:(a.im-b.im)*inv};
+    }
+  }
+}
+
+function controlledSwap(state,control,a,b){
+  const cb=1<<control,ab=1<<a,bb=1<<b;
+  for(let i=0;i<state.length;i++){
+    if((i&cb)!==0 && (i&ab)===0 && (i&bb)!==0){
+      const j=i^ab^bb;
+      const t=state[i]; state[i]=state[j]; state[j]=t;
+    }
+  }
+}
+
+function quantumSwapTestFidelity(ref,live){
+  if(!ref||!live||ref.length!==16||live.length!==16)return 0;
+  const size=512;
+  const state=Array.from({length:size},()=>({re:0,im:0}));
+  for(let r=0;r<16;r++){
+    for(let l=0;l<16;l++){
+      const a=ref[r],b=live[l];
+      const idx=(r<<1)|(l<<5);
+      state[idx]={re:a.re*b.re-a.im*b.im,im:a.re*b.im+a.im*b.re};
+    }
+  }
+  hadamard(state,0);
+  controlledSwap(state,0,1,5);
+  controlledSwap(state,0,2,6);
+  controlledSwap(state,0,3,7);
+  controlledSwap(state,0,4,8);
+  hadamard(state,0);
+  let p0=0;
+  for(let i=0;i<size;i++) if((i&1)===0){
+    p0+=state[i].re*state[i].re+state[i].im*state[i].im;
+  }
+  return Math.max(0,Math.min(1,2*p0-1))*100;
+}
+
+function quantumFidelity(a,b){
+  return quantumSwapTestFidelity(a,b);
+}
+
+/* ============================================================
+   SIMILARITY
+   ============================================================ */
+
+function close(a,b){
+
+if(!Number.isFinite(a)||!Number.isFinite(b)){
+return 0;
+}
+
+const scale=Math.max(Math.abs(a),Math.abs(b),0.000001);
+return Math.max(0,1-Math.abs(a-b)/scale);
+}
+
+function compareToSample(feature,sample){
+
+const behaviour=(
+close(feature.velocity,Number(sample.velocity)) +
+close(feature.duration,Number(sample.duration)) +
+close(feature.dist,Number(sample.dist)) +
+close(feature.strokeCount,Number(sample.strokeCount))
+)/4*100;
+
+const aspectScore=close(feature.aspect,Number(sample.aspect))*100;
+const efficiencyScore=close(feature.eff,Number(sample.eff))*100;
+
+let geometry=0;
+if(feature.shapeVector && sample.shapeVector){geometry=geometrySimilarity(feature.shapeVector,sample.shapeVector)*100;}
+let quantum=0;
+const sampleSecurity=sample.securityVector || buildSecurityRepresentation(sample);
+const sampleForQuantum=Object.assign({},sample,{securityVector:sampleSecurity});
+const sampleQuantum=sample.quantumVector && sampleSecurity ? sample.quantumVector : quantumFeatureVector(sampleForQuantum);
+if(feature.quantumVector&&sampleQuantum) quantum=quantumFidelity(feature.quantumVector,sampleQuantum);
+
+/*
+   Geometry is deliberately dominant. Two signatures that merely
+   happen to have similar speed or duration must not authenticate
+   as the same identity.
+*/
+/*
+   Quantum fidelity is informative, but a small change in writing speed
+   can change the encoded quantum state. It must therefore support the
+   behavioural/trajectory evidence, not overpower it.
+*/
+const shape=feature.shapeVector && sample.shapeVector
+? geometry*.65 + quantum*.10 + aspectScore*.15 + efficiencyScore*.10
+: quantum*.10 + aspectScore*.45 + efficiencyScore*.45;
+
+/*
+   Behavioural similarity remains important because AXION is a dynamic
+   signature system rather than a static image matcher.
+*/
+const score=Math.round(shape*.65 + behaviour*.35);
+return{shape,behaviour,geometry,quantum,score};
+}
+
+
+/* ============================================================
+   CORE AUTHENTICATE CTA
+   ============================================================ */
+const coreCta=document.getElementById("core-authenticate-cta");
+if(coreCta){
+  coreCta.addEventListener("click",()=>{
+    document.querySelectorAll(".nav-btn").forEach(item=>item.classList.remove("active"));
+    const authNav=document.querySelector('.nav-btn[data-view="authenticate"]');
+    if(authNav) authNav.classList.add("active");
+    document.querySelectorAll(".view").forEach(view=>view.classList.remove("active"));
+    const authView=document.getElementById("authenticate-view");
+    if(authView) authView.classList.add("active");
+    renderAll();
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+document
+.querySelectorAll(".nav-btn")
+.forEach(button=>{
+
+button.onclick=()=>{
+
+document
+.querySelectorAll(".nav-btn")
+.forEach(
+item=>
+item.classList.remove("active")
+);
+
+button.classList.add("active");
+
+document
+.querySelectorAll(".view")
+.forEach(
+view=>
+view.classList.remove("active")
+);
+
+document
+.getElementById(
+button.dataset.view+
+"-view"
+)
+.classList.add("active");
+
+renderAll();
+
+};
+
+});
+
+
+/* ============================================================
+   CREATE PROFILE BUTTON
+   ============================================================ */
+
+document
+.getElementById(
+"new-profile-button"
+)
+.onclick=()=>{
+
+const form=
+document.getElementById(
+"profile-form"
+);
+
+form.classList.toggle(
+"hidden"
+);
+
+if(!form.classList.contains("hidden")){
+
+document
+.getElementById("profile-name")
+.focus();
+
+}
+
+};
+
+
+/* ============================================================
+   CREATE PROFILE
+   ============================================================ */
+
+document
+.getElementById(
+"profile-form"
+)
+.onsubmit=event=>{
+
+event.preventDefault();
+
+const input=
+document.getElementById(
+"profile-name"
+);
+
+const name=
+input.value.trim();
+
+if(!name){
+
+setNotice(
+"register-notice",
+"ENTER A PROFILE NAME FIRST",
+"var(--gold)"
+);
+
+return;
+
+}
+
+if(name.length<2){
+
+setNotice(
+"register-notice",
+"PROFILE NAME IS TOO SHORT",
+"var(--gold)"
+);
+
+return;
+
+}
+
+const duplicate=
+records.some(
+record=>
+record.name.toLowerCase()===
+name.toLowerCase()
+);
+
+if(duplicate){
+
+setNotice(
+"register-notice",
+"A PROFILE WITH THIS NAME ALREADY EXISTS",
+"var(--red)"
+);
+
+return;
+
+}
+
+const record={
+
+id:generateId(),
+
+name:name,
+
+samples:[],
+
+history:[],
+
+createdAt:
+new Date().toISOString()
+
+};
+
+records.push(record);
+
+activeId=
+record.id;
+
+if(!saveDatabase()){
+
+records.pop();
+
+activeId=null;
+
+setNotice(
+"register-notice",
+"PROFILE STORAGE FAILED",
+"var(--red)"
+);
+
+return;
+
+}
+
+input.value="";
+
+event.currentTarget
+.classList.add("hidden");
+
+renderAll();
+
+setNotice(
+"register-notice",
+`PROFILE CREATED: ${name}`,
+"var(--lime)"
+);
+
+};
+
+
+/* ============================================================
+   REGISTER CLEAR
+   ============================================================ */
+
+document
+.getElementById(
+"register-clear"
+)
+.onclick=()=>{
+
+canvases[
+"register-canvas"
+].clear();
+
+};
+
+
+/* ============================================================
+   AUTH CLEAR
+   ============================================================ */
+
+document
+.getElementById(
+"auth-clear"
+)
+.onclick=()=>{
+
+canvases[
+"auth-canvas"
+].clear();
+
+[
+"distance",
+"velocity",
+"efficiency",
+"duration",
+"quantum"
+]
+.forEach(metric=>{
+
+document.getElementById(
+"metric-"+metric
+).textContent="—";
+
+});
+
+const result=
+document.getElementById(
+"auth-result"
+);
+
+result.className=
+"result panel";
+
+document.getElementById(
+"score-fill"
+).style.width="0%";
+
+};
+
+
+/* ============================================================
+   SAVE SAMPLE
+   ============================================================ */
+
+document
+.getElementById(
+"save-sample"
+)
+.onclick=()=>{
+
+const record=
+activeRecord();
+
+if(!record){
+
+setNotice(
+"register-notice",
+"SELECT OR CREATE A PROFILE FIRST",
+"var(--gold)"
+);
+
+return;
+
+}
+
+const strokes=
+canvases[
+"register-canvas"
+].get();
+
+const feature=
+features(strokes);
+
+if(!feature){
+
+setNotice(
+"register-notice",
+"DRAW A COMPLETE SIGNATURE FIRST",
+"var(--gold)"
+);
+
+return;
+
+}
+
+const data=
+parseData(record);
+
+if(data.samples.length>=5){
+
+setNotice(
+"register-notice",
+"BASELINE COMPLETE — FIVE SAMPLES RECORDED",
+"var(--gold)"
+);
+
+return;
+
+}
+
+const saveButton=
+document.getElementById(
+"save-sample"
+);
+
+saveButton.disabled=true;
+
+
+/*
+   Store behavioural characteristics.
+
+   Raw drawing coordinates are NOT
+   stored in the profile baseline.
+*/
+
+data.samples.push({
+
+dist:feature.dist,
+
+duration:feature.duration,
+
+activeDuration:
+feature.activeDuration,
+
+w:feature.w,
+
+h:feature.h,
+
+aspect:feature.aspect,
+
+velocity:feature.velocity,
+
+eff:feature.eff,
+
+strokeCount:
+feature.strokeCount,
+
+shapeVector:
+feature.shapeVector,
+
+securityVector:
+feature.securityVector,
+
+quantumVector:
+feature.quantumVector,
+
+createdAt:
+new Date().toISOString()
+
+});
+
+record.samples=
+data.samples;
+
+const saved=
+saveDatabase();
+
+saveButton.disabled=false;
+
+if(!saved){
+
+data.samples.pop();
+
+record.samples=
+data.samples;
+
+setNotice(
+"register-notice",
+"SAMPLE SAVE FAILED",
+"var(--red)"
+);
+
+return;
+
+}
+
+canvases[
+"register-canvas"
+].clear();
+
+renderAll();
+
+setNotice(
+"register-notice",
+`BEHAVIOURAL SAMPLE SAVED • ${data.samples.length}/5 • ${feature.strokeCount} STROKES`,
+"var(--lime)"
+);
+
+};
+
+
+/* ============================================================
+   AUTHENTICATION
+   ============================================================ */
+
+document
+.getElementById(
+"authenticate-button"
+)
+.onclick=()=>{
+
+const record=
+activeRecord();
+
+if(!record){
+
+setNotice(
+"auth-notice",
+"SELECT A PROFILE BEFORE AUTHENTICATING",
+"var(--gold)"
+);
+
+return;
+
+}
+
+const data=
+parseData(record);
+
+if(!data.samples.length){
+
+setNotice(
+"auth-notice",
+"RECORD A BEHAVIOURAL BASELINE FIRST",
+"var(--gold)"
+);
+
+return;
+
+}
+
+const strokes=
+canvases[
+"auth-canvas"
+].get();
+
+const feature=
+features(strokes);
+
+if(!feature){
+
+setNotice(
+"auth-notice",
+"DRAW A COMPLETE SIGNATURE FIRST",
+"var(--gold)"
+);
+
+return;
+
+}
+
+const authenticateButton=
+document.getElementById(
+"authenticate-button"
+);
+
+authenticateButton.disabled=true;
+
+
+/*
+   Compare against every registered sample.
+
+   We use the strongest three comparisons rather than comparing
+   against one loose average. This preserves natural variation
+   while making an unrelated signature much harder to pass.
+*/
+const comparisons=data.samples
+.map(sample=>compareToSample(feature,sample))
+.sort((a,b)=>b.score-a.score);
+
+const top=comparisons.slice(0,Math.min(3,comparisons.length));
+
+/*
+   A five-sample baseline represents natural variation. The closest
+   samples should therefore have more influence than an unusually
+   different baseline sample.
+*/
+const weights=top.length===3?[0.50,0.30,0.20]:
+top.length===2?[0.62,0.38]:[1.0];
+
+const weighted=(key)=>top.reduce(
+(sum,item,i)=>sum+item[key]*weights[i],0
+);
+
+const shape=weighted("shape");
+const behaviour=weighted("behaviour");
+const geometry=weighted("geometry");
+const quantum=weighted("quantum");
+let score=Math.round(shape*.65 + behaviour*.35);
+document.getElementById("metric-quantum").textContent=Math.round(quantum)+"%";
+
+/*
+   Hard anti-false-acceptance gates.
+
+   A signature with poor geometric agreement cannot become
+   UNCERTAIN merely because its speed/duration happen to be close.
+*/
+if(feature.shapeVector && data.samples.some(sample=>sample.shapeVector)){
+/*
+   Geometry still acts as an anti-false-acceptance gate, but only when
+   the trajectory agreement is genuinely poor. Normal redraw variation
+   above this floor is allowed to be decided by the complete score.
+*/
+if(geometry<38){
+score=Math.min(score,49);
+}else if(geometry<50){
+score=Math.min(score,59);
+}else if(geometry<60){
+score=Math.min(score,69);
+}
+}
+
+
+let result;
+
+if(score>=85){
+
+result="VERIFIED";
+
+}
+else if(score>=70){
+
+result="UNCERTAIN";
+
+}
+else{
+
+result="REJECTED";
+
+}
+
+
+/*
+   Save authentication history.
+*/
+
+data.history.push({
+
+time:
+new Date().toISOString(),
+
+score:score,
+
+shape:
+Math.round(shape),
+
+behaviour:
+Math.round(behaviour),
+
+result:result,
+
+quantum:Math.round(quantum)
+
+});
+
+record.history=
+data.history;
+
+saveDatabase();
+
+authenticateButton.disabled=false;
+
+
+/*
+   Display result.
+*/
+
+const resultPanel=
+document.getElementById(
+"auth-result"
+);
+
+resultPanel.className=
+"result panel visible "+
+result.toLowerCase();
+
+
+const title=
+document.getElementById(
+"result-title"
+);
+
+const copy=
+document.getElementById(
+"result-copy"
+);
+
+
+if(result==="VERIFIED"){
+
+title.textContent=
+"✓ AXION VERIFIED";
+
+title.style.color=
+"var(--lime)";
+
+copy.textContent=
+"BEHAVIOURAL IDENTITY ACCEPTED";
+
+}
+else if(result==="UNCERTAIN"){
+
+title.textContent=
+"△ AUTHENTICATION UNCERTAIN";
+
+title.style.color=
+"var(--gold)";
+
+copy.textContent=
+"The behavioural signature is close to the registered profile but does not meet the verification confidence threshold.";
+
+}
+else{
+
+title.textContent=
+"✕ AXION REJECTED";
+
+title.style.color=
+"var(--red)";
+
+copy.textContent=
+"IDENTITY REJECTED — behavioural pattern does not match the registered baseline.";
+
+}
+
+
+document.getElementById(
+"score-breakdown"
+).innerHTML=`
+
+<span>
+SIMILARITY ${score}%
+</span>
+
+<span>
+SHAPE ${Math.round(shape)}%
+</span>
+
+<span>
+BEHAVIOUR ${Math.round(behaviour)}%
+</span>
+
+<span>
+QUANTUM ${Math.round(quantum)}%
+</span>
+
+<span>
+GEOMETRY ${Math.round(geometry)}%
+</span>
+
+`;
+
+requestAnimationFrame(()=>{
+
+document.getElementById(
+"score-fill"
+).style.width=
+score+"%";
+
+});
+
+renderHistory();
+
+};
+
+
+/* ============================================================
+   INITIALISE
+   ============================================================ */
+
+(function(){
+
+loadDatabase();
+
+initCanvas(
+"register-canvas"
+);
+
+initCanvas(
+"auth-canvas"
+);
+
+if(records.length>0){
+
+activeId=
+records[0].id;
+
+}
+
+renderAll();
+
+console.log(
+"%cAXION INITIALIZED",
+"color:#E0B45C;font-size:18px;font-weight:bold"
+);
+
+console.log(
+"Profiles:",
+records.length
+);
+
+})();
+
+</script>
+
+</body>
+</html>
